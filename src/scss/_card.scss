@@ -1,0 +1,189 @@
+// Product card layout.
+// Three zones stacked in one relative container. Everything that moves moves
+// with transform or opacity only, and every hover state has a matching
+// focus-within state so a keyboard user sees the same thing a mouse user does.
+// @since 1.0.0
+
+.loopkit-card {
+	position: relative;
+	display: flex;
+	// Fills the slide, so a product whose title wraps to two lines does not
+	// leave its neighbours short. The slides are already equal height; without
+	// this the card inside each one is not.
+	height: 100%;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: var(--loopkit-radius);
+	background: var(--loopkit-card-background, transparent);
+}
+
+.loopkit-card__zone {
+	position: relative;
+}
+
+.loopkit-card__zone--image {
+	isolation: isolate;
+	overflow: hidden;
+	padding: var(--loopkit-image-inset);
+	background: var(--loopkit-image-background, transparent);
+}
+
+.loopkit-card__zone--content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--loopkit-card-gap, 8px);
+	padding: var(--loopkit-card-padding, 16px);
+}
+
+.loopkit-card__zone--hover {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: var(--loopkit-card-gap, 8px);
+	align-items: center;
+	justify-content: center;
+	padding: var(--loopkit-card-padding, 16px);
+	background: var(--loopkit-card-overlay, rgba(0, 0, 0, 0.45));
+	opacity: 0;
+	transform: translate3d(0, 6px, 0);
+	transition:
+		opacity var(--loopkit-transition-duration) var(--loopkit-transition-easing),
+		transform var(--loopkit-transition-duration) var(--loopkit-transition-easing);
+	pointer-events: none;
+}
+
+.loopkit-card:hover .loopkit-card__zone--hover,
+.loopkit-card:focus-within .loopkit-card__zone--hover {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	pointer-events: auto;
+}
+
+// The title link is stretched across the whole card, so the card is clickable
+// everywhere while the accessibility tree still sees exactly one link.
+
+.loopkit-card__link::after {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	content: "";
+}
+
+.loopkit-card__image {
+	position: relative;
+	display: block;
+}
+
+// Scoped to the carousel rather than styled on the class alone: Elementor's own
+// frontend stylesheet ships `.elementor img { border-radius: 0 }`, which is one
+// specificity point above a bare class and would silently defeat the radius
+// control on every install.
+.loopkit-carousel .loopkit-card__image-media {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--loopkit-image-radius);
+	// With the ratio left at auto this is inert and the image keeps its own
+	// proportions. Set one and every card in the row becomes the same height,
+	// whatever shape the photographs happen to be.
+	aspect-ratio: var(--loopkit-image-ratio);
+	object-fit: var(--loopkit-image-fit);
+}
+
+.loopkit-card__image--flip .loopkit-card__image-media--hover {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity var(--loopkit-transition-duration) var(--loopkit-transition-easing);
+}
+
+.loopkit-card:hover .loopkit-card__image--flip .loopkit-card__image-media--hover,
+.loopkit-card:focus-within .loopkit-card__image--flip .loopkit-card__image-media--hover {
+	opacity: 1;
+}
+
+.loopkit-card__sale-badge,
+.loopkit-card__stock-badge {
+	position: absolute;
+	top: var(--loopkit-badge-offset, 12px);
+	z-index: 4;
+	padding: var(--loopkit-badge-padding, 2px 8px);
+	border-radius: var(--loopkit-badge-radius, 4px);
+	font-size: var(--loopkit-badge-font-size, 12px);
+	line-height: 1.6;
+}
+
+.loopkit-card__sale-badge {
+	inset-inline-start: var(--loopkit-badge-offset, 12px);
+	background: var(--loopkit-sale-badge-background, #d3232f);
+	color: var(--loopkit-sale-badge-color, #fff);
+}
+
+.loopkit-card__stock-badge {
+	inset-inline-end: var(--loopkit-badge-offset, 12px);
+	background: var(--loopkit-stock-badge-background, #14171c);
+	color: var(--loopkit-stock-badge-color, #fff);
+}
+
+// Controls must sit above the stretched title link to stay clickable.
+
+.loopkit-card__add-to-cart {
+	position: relative;
+	z-index: 4;
+	align-self: var(--loopkit-button-align, stretch);
+	text-align: center;
+}
+
+// Star rating.
+// WooCommerce draws these with an icon font from its own stylesheet, so a site
+// that dequeues WooCommerce CSS, or a theme that never enqueues it on a page
+// like this one, shows the raw sentence "Rated 4.33 out of 5" and no stars.
+// LoopKit draws its own, from the same markup, so the card never depends on
+// someone else's stylesheet being present. Scoped deep enough to win against
+// WooCommerce's own rules when they are loaded, so the card looks the same
+// whether or not that stylesheet is on the page.
+// The sentence stays in the DOM and is pushed out of the clipped box rather
+// than removed: the wrapper carries role="img" and that sentence as its label.
+
+.loopkit-carousel .loopkit-card__rating .star-rating {
+	position: relative;
+	display: inline-block;
+	// WooCommerce's small-screen stylesheet floats star ratings right. Inside a
+	// card that means the stars sit under the left edge on a desktop and the
+	// right edge on a phone, which reads as a bug rather than a choice. The
+	// Rating alignment control decides where they go on every screen.
+	float: none;
+	overflow: hidden;
+	height: 1.25em;
+	font-family: inherit;
+	font-size: var(--loopkit-rating-size);
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+.loopkit-carousel .loopkit-card__rating .star-rating::before {
+	display: block;
+	color: var(--loopkit-rating-empty-color, currentcolor);
+	content: "\2605\2605\2605\2605\2605";
+	opacity: var(--loopkit-rating-empty-opacity);
+}
+
+.loopkit-carousel .loopkit-card__rating .star-rating span {
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	overflow: hidden;
+	// Pushes WooCommerce's sentence below the clipped box, leaving only the
+	// filled stars drawn by the pseudo-element above it.
+	padding-top: 1.5em;
+}
+
+.loopkit-carousel .loopkit-card__rating .star-rating span::before {
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	color: var(--loopkit-rating-color, currentcolor);
+	content: "\2605\2605\2605\2605\2605";
+}

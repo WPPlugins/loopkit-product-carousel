@@ -1,0 +1,204 @@
+/**
+ * LoopKit frontend entry point.
+ *
+ * Owns nothing but lifecycle: it finds carousel roots, initialises them lazily
+ * once they approach the viewport, and tears them down cleanly so the Elementor
+ * editor can re-render a widget without leaking instances.
+ *
+ * The carousel implementation itself registers here rather than being imported,
+ * so the editor bridge and the frontend share one lifecycle.
+ *
+ * @since 1.0.0
+ */
+
+import '../scss/frontend.scss';
+
+const ROOT_SELECTOR = '[data-loopkit-carousel]';
+const ROOT_MARGIN = '200px';
+
+/** @type {Map<string, Function>} Registered carousel factories, keyed by name. */
+const factories = new Map();
+
+/** @type {WeakMap<Element, object>} Live instances, keyed by their root element. */
+const instances = new WeakMap();
+
+/** @type {IntersectionObserver|null} */
+let observer = null;
+
+/**
+ * Register a carousel implementation.
+ *
+ * @since 1.0.0
+ *
+ * @param {string}   name    Implementation name, matching `data-loopkit-carousel`.
+ * @param {Function} factory Called with the root element; may return an object with `destroy()`.
+ */
+export function register( name, factory ) {
+	factories.set( name, factory );
+}
+
+/**
+ * Destroy the instance attached to a root element, if there is one.
+ *
+ * @since 1.0.0
+ *
+ * @param {Element} root Carousel root element.
+ */
+export function destroy( root ) {
+	const instance = instances.get( root );
+
+	if ( instance && typeof instance.destroy === 'function' ) {
+		instance.destroy();
+	}
+
+	instances.delete( root );
+	root.removeAttribute( 'data-loopkit-ready' );
+}
+
+/**
+ * Initialise a single carousel root immediately.
+ *
+ * @since 1.0.0
+ *
+ * @param {Element} root Carousel root element.
+ */
+function init( root ) {
+	const factory = factories.get( root.dataset.loopkitCarousel );
+
+	if ( ! factory ) {
+		return;
+	}
+
+	destroy( root );
+
+	const instance = factory( root );
+
+	if ( ! instance ) {
+		return;
+	}
+
+	instances.set( root, instance );
+
+	// An implementation that loads code on demand reports readiness itself, so
+	// the ready flag never runs ahead of the carousel actually working.
+	if ( ! instance.ready || typeof instance.ready.then !== 'function' ) {
+		root.setAttribute( 'data-loopkit-ready', 'true' );
+	}
+}
+
+/**
+ * The shared IntersectionObserver, created on first use.
+ *
+ * @since 1.0.0
+ *
+ * @return {IntersectionObserver|null} Observer, or null where unsupported.
+ */
+function getObserver() {
+	if ( observer || ! window.IntersectionObserver ) {
+		return observer;
+	}
+
+	observer = new window.IntersectionObserver(
+		( entries ) => {
+			entries.forEach( ( entry ) => {
+				if ( ! entry.isIntersecting ) {
+					return;
+				}
+
+				observer.unobserve( entry.target );
+				init( entry.target );
+			} );
+		},
+		{ rootMargin: ROOT_MARGIN }
+	);
+
+	return observer;
+}
+
+/**
+ * Find and prepare every carousel inside a scope.
+ *
+ * Safe to call repeatedly: roots that are already initialised are skipped.
+ *
+ * @since 1.0.0
+ *
+ * @param {Document|Element} scope Element or document to search. Defaults to the document.
+ */
+export function boot( scope = document ) {
+	const roots = scope.querySelectorAll( ROOT_SELECTOR );
+	const lazy = getObserver();
+
+	roots.forEach( ( root ) => {
+		if ( instances.has( root ) ) {
+			return;
+		}
+
+		if ( lazy ) {
+			lazy.observe( root );
+		} else {
+			init( root );
+		}
+	} );
+}
+
+/**
+ * Build a carousel, fetching the implementation the first time one is needed.
+ *
+ * Swiper is by far the heaviest thing LoopKit ships, and a visitor who never
+ * scrolls to a carousel should never download it. Splitting it here rather than
+ * inside carousel.js keeps Swiper's own modules statically imported, which is
+ * what lets webpack drop the ones this plugin does not use.
+ *
+ * @since 1.0.0
+ *
+ * @param {Element} root Carousel root element.
+ * @return {{ready: Promise, swiper: Object, destroy: Function}} A handle usable immediately.
+ */
+function createLazyCarousel( root ) {
+	let inner = null;
+	let cancelled = false;
+
+	const ready = import(
+		/* webpackChunkName: "loopkit-swiper" */ './carousel'
+	)
+		.then( ( { default: create } ) => {
+			if ( ! cancelled ) {
+				inner = create( root );
+			}
+		} )
+		.catch( () => {
+			// The chunk could not be fetched. The track is still a horizontal
+			// scroller and every slide is reachable, so the carousel degrades
+			// to something usable rather than vanishing.
+			root.removeAttribute( 'data-loopkit-stagger' );
+		} );
+
+	return {
+		ready,
+		get swiper() {
+			return inner ? inner.swiper : null;
+		},
+		destroy() {
+			cancelled = true;
+
+			if ( inner ) {
+				inner.destroy();
+				inner = null;
+			}
+		},
+	};
+}
+
+register( 'swiper', createLazyCarousel );
+
+const LoopKit = { register, boot, destroy, init };
+
+window.LoopKit = LoopKit;
+
+if ( 'loading' === document.readyState ) {
+	document.addEventListener( 'DOMContentLoaded', () => boot() );
+} else {
+	boot();
+}
+
+export default LoopKit;

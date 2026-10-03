@@ -1,0 +1,1379 @@
+# Copyright (C) 2026 ModinaTheme
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/loopkit-product-carousel\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-26T21:49:54+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: loopkit-product-carousel\n"
+
+#. Plugin Name of the plugin
+#: loopkit-product-carousel.php
+msgid "LoopKit – Product Carousel, Slider & Card Builder for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: loopkit-product-carousel.php
+msgid "https://modinatheme.com/loopkit/"
+msgstr ""
+
+#. Description of the plugin
+#: loopkit-product-carousel.php
+msgid "An Elementor-native WooCommerce product carousel. Build it where you build the page, with live editing and WCAG AA accessibility included."
+msgstr ""
+
+#. Author of the plugin
+#: loopkit-product-carousel.php
+msgid "ModinaTheme"
+msgstr ""
+
+#. Author URI of the plugin
+#: loopkit-product-carousel.php
+msgid "https://modinatheme.com/"
+msgstr ""
+
+#: includes/card/class-card-schema.php:154
+msgid "Image area"
+msgstr ""
+
+#: includes/card/class-card-schema.php:155
+msgid "Content area"
+msgstr ""
+
+#: includes/card/class-card-schema.php:156
+#: includes/traits/trait-style-controls.php:151
+msgid "Hover overlay"
+msgstr ""
+
+#: includes/card/class-card-schema.php:220
+msgid "Desktop"
+msgstr ""
+
+#: includes/card/class-card-schema.php:221
+msgid "Tablet"
+msgstr ""
+
+#: includes/card/class-card-schema.php:222
+msgid "Mobile"
+msgstr ""
+
+#: includes/card/elements/class-add-to-cart.php:50
+msgid "Add to cart"
+msgstr ""
+
+#. translators: 1: add to cart label, 2: product name.
+#: includes/card/elements/class-add-to-cart.php:157
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/card/elements/class-image.php:47
+#: includes/traits/trait-style-controls.php:179
+msgid "Image"
+msgstr ""
+
+#: includes/card/elements/class-price.php:45
+#: includes/query/class-product-query.php:448
+#: includes/traits/trait-style-controls.php:357
+msgid "Price"
+msgstr ""
+
+#: includes/card/elements/class-rating.php:45
+#: includes/query/class-product-query.php:450
+#: includes/traits/trait-style-controls.php:412
+msgid "Rating"
+msgstr ""
+
+#: includes/card/elements/class-rating.php:125
+msgid "No reviews yet"
+msgstr ""
+
+#: includes/card/elements/class-sale-badge.php:54
+msgid "Sale badge"
+msgstr ""
+
+#: includes/card/elements/class-sale-badge.php:100
+#: includes/card/elements/class-sale-badge.php:194
+#: includes/traits/trait-card-controls.php:249
+msgid "Sale"
+msgstr ""
+
+#. translators: %d: discount percentage.
+#: includes/card/elements/class-sale-badge.php:172
+#, php-format
+msgid "-%d%%"
+msgstr ""
+
+#: includes/card/elements/class-short-description.php:60
+#: includes/traits/trait-style-controls.php:759
+msgid "Short description"
+msgstr ""
+
+#: includes/card/elements/class-stock-badge.php:45
+msgid "Stock badge"
+msgstr ""
+
+#: includes/card/elements/class-stock-badge.php:168
+msgid "Out of stock"
+msgstr ""
+
+#. translators: %d: number of units still available.
+#: includes/card/elements/class-stock-badge.php:174
+#, php-format
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/card/elements/class-stock-badge.php:179
+msgid "In stock"
+msgstr ""
+
+#: includes/card/elements/class-title.php:61
+#: includes/query/class-product-query.php:446
+#: includes/traits/trait-style-controls.php:302
+msgid "Title"
+msgstr ""
+
+#: includes/class-admin-page.php:110
+#: includes/class-admin-page.php:111
+#: includes/class-admin-page.php:518
+#: includes/class-admin-page.php:628
+#: includes/class-elementor.php:75
+msgid "LoopKit"
+msgstr ""
+
+#: includes/class-admin-page.php:176
+#: includes/class-admin-page.php:224
+msgid "Get started"
+msgstr ""
+
+#: includes/class-admin-page.php:221
+msgid "LoopKit is ready."
+msgstr ""
+
+#: includes/class-admin-page.php:222
+msgid "Edit any page with Elementor and search the widgets for Product Carousel."
+msgstr ""
+
+#: includes/class-admin-page.php:226
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-admin-page.php:241
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/class-admin-page.php:317
+msgid "Live editing"
+msgstr ""
+
+#: includes/class-admin-page.php:318
+msgid "Every control redraws the carousel in the Elementor canvas as you change it. No reloads, no shortcodes."
+msgstr ""
+
+#: includes/class-admin-page.php:321
+msgid "Card Builder"
+msgstr ""
+
+#: includes/class-admin-page.php:322
+msgid "Eight elements across the image, content and hover zones, in any order. Hide any of them on the devices you choose."
+msgstr ""
+
+#: includes/class-admin-page.php:325
+msgid "Presets you can save"
+msgstr ""
+
+#: includes/class-admin-page.php:326
+msgid "Start from eight built-in cards, or save your own and use it on every carousel on the site."
+msgstr ""
+
+#: includes/class-admin-page.php:329
+msgid "Six product sources"
+msgstr ""
+
+#: includes/class-admin-page.php:330
+msgid "Recent, featured, on sale, best selling, top rated, or products you pick by hand, with category, tag and stock filters."
+msgstr ""
+
+#: includes/class-admin-page.php:333
+msgid "Accessible by default"
+msgstr ""
+
+#: includes/class-admin-page.php:334
+msgid "Keyboard, screen reader and visible focus support to WCAG AA, with a pause button whenever autoplay runs."
+msgstr ""
+
+#: includes/class-admin-page.php:337
+msgid "Motion with restraint"
+msgstr ""
+
+#: includes/class-admin-page.php:338
+msgid "Six hover effects and a staggered entrance, switched off for visitors who ask for reduced motion."
+msgstr ""
+
+#: includes/class-admin-page.php:341
+msgid "Light on the page"
+msgstr ""
+
+#: includes/class-admin-page.php:342
+msgid "Styles load only where a carousel is, and the carousel engine only when one scrolls into view. No jQuery."
+msgstr ""
+
+#: includes/class-admin-page.php:345
+msgid "Ready for every language"
+msgstr ""
+
+#: includes/class-admin-page.php:346
+msgid "Right-to-left layouts, translation files, and WPML and Polylang support."
+msgstr ""
+
+#: includes/class-admin-page.php:361
+msgid "Live editing in the Elementor canvas"
+msgstr ""
+
+#: includes/class-admin-page.php:366
+msgid "Card Builder with eight elements and three zones"
+msgstr ""
+
+#: includes/class-admin-page.php:371
+msgid "Built-in card presets"
+msgstr ""
+
+#: includes/class-admin-page.php:376
+msgid "Save your own presets"
+msgstr ""
+
+#: includes/class-admin-page.php:381
+msgid "Six product sources with filters"
+msgstr ""
+
+#: includes/class-admin-page.php:386
+msgid "WCAG AA accessibility, RTL, WPML and Polylang"
+msgstr ""
+
+#: includes/class-admin-page.php:391
+msgid "Any Elementor Loop Item template as the slide"
+msgstr ""
+
+#: includes/class-admin-page.php:396
+msgid "Different card designs by category, stock or sale"
+msgstr ""
+
+#: includes/class-admin-page.php:401
+msgid "Ticker, multi-row, grid, vertical and coverflow layouts"
+msgstr ""
+
+#: includes/class-admin-page.php:406
+msgid "AJAX add to cart, Quick View and variation swatches"
+msgstr ""
+
+#: includes/class-admin-page.php:411
+msgid "Related, cross-sell, up-sell and recently viewed products"
+msgstr ""
+
+#: includes/class-admin-page.php:416
+msgid "Replace WooCommerce related products and shop archives"
+msgstr ""
+
+#: includes/class-admin-page.php:421
+msgid "Preset export, white label and role-based control locking"
+msgstr ""
+
+#: includes/class-admin-page.php:471
+msgid "Included"
+msgstr ""
+
+#: includes/class-admin-page.php:476
+msgid "Not included"
+msgstr ""
+
+#: includes/class-admin-page.php:493
+msgid "Add the widget"
+msgstr ""
+
+#: includes/class-admin-page.php:494
+msgid "Edit any page with Elementor and search the widgets for Product Carousel. It sits in the LoopKit group."
+msgstr ""
+
+#: includes/class-admin-page.php:496
+msgid "The Elementor widget panel, searched for Product Carousel."
+msgstr ""
+
+#: includes/class-admin-page.php:499
+msgid "Shape the card"
+msgstr ""
+
+#: includes/class-admin-page.php:500
+msgid "Pick the products, then start from a preset or build the card yourself. The canvas redraws with every change."
+msgstr ""
+
+#: includes/class-admin-page.php:502
+msgid "The Card Builder in the Elementor panel, listing the card elements."
+msgstr ""
+
+#: includes/class-admin-page.php:505
+msgid "Publish"
+msgstr ""
+
+#: includes/class-admin-page.php:506
+msgid "Visitors get the carousel you saw in the editor, fast and usable with a keyboard or a screen reader."
+msgstr ""
+
+#: includes/class-admin-page.php:508
+msgid "A published LoopKit product carousel on a store page."
+msgstr ""
+
+#: includes/class-admin-page.php:519
+msgid "Build WooCommerce product carousels inside Elementor, and watch every change land on the canvas as you make it."
+msgstr ""
+
+#: includes/class-admin-page.php:521
+msgid "Add a carousel to a page"
+msgstr ""
+
+#: includes/class-admin-page.php:522
+msgid "Read the documentation"
+msgstr ""
+
+#: includes/class-admin-page.php:522
+#: includes/class-admin-page.php:624
+#: includes/class-admin-page.php:625
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. translators: %s: plugin version number.
+#: includes/class-admin-page.php:528
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/class-admin-page.php:536
+msgid "The Elementor editor with a LoopKit product carousel selected and its settings open in the panel."
+msgstr ""
+
+#: includes/class-admin-page.php:542
+msgid "How it works"
+msgstr ""
+
+#: includes/class-admin-page.php:557
+msgid "Included, free"
+msgstr ""
+
+#: includes/class-admin-page.php:569
+msgid "Free and Pro"
+msgstr ""
+
+#: includes/class-admin-page.php:570
+msgid "Everything above stays free. Pro is in development and adds tools for agencies and larger stores."
+msgstr ""
+
+#: includes/class-admin-page.php:573
+msgid "Features in LoopKit Free and LoopKit Pro"
+msgstr ""
+
+#: includes/class-admin-page.php:576
+msgid "Feature"
+msgstr ""
+
+#: includes/class-admin-page.php:577
+msgid "Free"
+msgstr ""
+
+#: includes/class-admin-page.php:578
+msgid "Pro"
+msgstr ""
+
+#: includes/class-admin-page.php:578
+msgid "Coming soon"
+msgstr ""
+
+#: includes/class-admin-page.php:592
+msgid "Pro is not released yet, and nothing on this page is for sale. The free version is complete as it is."
+msgstr ""
+
+#: includes/class-admin-page.php:596
+msgid "Tested themes"
+msgstr ""
+
+#: includes/class-admin-page.php:597
+msgid "Every release is checked on these five. Other themes work too; these are the ones between them that cover how a theme usually gets in the way."
+msgstr ""
+
+#: includes/class-admin-page.php:607
+msgid "Changelog"
+msgstr ""
+
+#: includes/class-admin-page.php:609
+msgid "No changes recorded yet."
+msgstr ""
+
+#: includes/class-admin-page.php:622
+msgid "Help and details"
+msgstr ""
+
+#: includes/class-admin-page.php:624
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-admin-page.php:625
+msgid "Get support"
+msgstr ""
+
+#: includes/class-admin-page.php:629
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/class-admin-page.php:630
+msgid "Elementor"
+msgstr ""
+
+#: includes/class-admin-page.php:631
+msgid "WordPress"
+msgstr ""
+
+#. translators: 1: plugin name, 2: minimum supported version.
+#: includes/class-compat.php:180
+#, php-format
+msgid "%1$s %2$s or higher, installed and active."
+msgstr ""
+
+#. translators: 1: name of the required software, 2: minimum supported version, 3: version currently in use.
+#: includes/class-compat.php:190
+#: loopkit-product-carousel.php:156
+#, php-format
+msgid "%1$s %2$s or higher (you are running %3$s)."
+msgstr ""
+
+#: includes/class-compat.php:229
+#: loopkit-product-carousel.php:166
+msgid "LoopKit is inactive."
+msgstr ""
+
+#: includes/class-compat.php:230
+#: loopkit-product-carousel.php:167
+msgid "It needs the following to run:"
+msgstr ""
+
+#: includes/class-preview.php:115
+msgid "Widget settings to build the preview from."
+msgstr ""
+
+#: includes/class-preview.php:222
+msgid "Give the preset a name first."
+msgstr ""
+
+#: includes/class-preview.php:223
+msgid "Preset saved. Choose it from Preset on any carousel."
+msgstr ""
+
+#: includes/class-preview.php:224
+msgid "The preset could not be saved."
+msgstr ""
+
+#: includes/class-preview.php:225
+msgid "Only presets you saved can be deleted."
+msgstr ""
+
+#. translators: %s: name of the saved preset.
+#: includes/class-preview.php:227
+#, php-format
+msgid "Delete the saved preset \"%s\"? Carousels using it will switch to Classic."
+msgstr ""
+
+#: includes/class-preview.php:228
+msgid "Preset deleted."
+msgstr ""
+
+#: includes/class-preview.php:229
+msgid "The preset could not be deleted."
+msgstr ""
+
+#: includes/query/class-product-query.php:427
+msgid "Recent products"
+msgstr ""
+
+#: includes/query/class-product-query.php:428
+msgid "Featured products"
+msgstr ""
+
+#: includes/query/class-product-query.php:429
+msgid "On sale"
+msgstr ""
+
+#: includes/query/class-product-query.php:430
+msgid "Best selling"
+msgstr ""
+
+#: includes/query/class-product-query.php:431
+msgid "Top rated"
+msgstr ""
+
+#: includes/query/class-product-query.php:432
+msgid "Manual selection"
+msgstr ""
+
+#: includes/query/class-product-query.php:445
+msgid "Date"
+msgstr ""
+
+#: includes/query/class-product-query.php:447
+msgid "Menu order"
+msgstr ""
+
+#: includes/query/class-product-query.php:449
+msgid "Popularity"
+msgstr ""
+
+#: includes/query/class-product-query.php:451
+msgid "Random"
+msgstr ""
+
+#: includes/render/class-preset-library.php:68
+msgid "Classic"
+msgstr ""
+
+#: includes/render/class-preset-library.php:79
+#: includes/traits/trait-carousel-controls.php:144
+msgid "Minimal"
+msgstr ""
+
+#: includes/render/class-preset-library.php:87
+msgid "Overlay"
+msgstr ""
+
+#: includes/render/class-preset-library.php:97
+msgid "Compact"
+msgstr ""
+
+#: includes/render/class-preset-library.php:105
+msgid "Editorial"
+msgstr ""
+
+#: includes/render/class-preset-library.php:114
+msgid "Promo"
+msgstr ""
+
+#: includes/render/class-preset-library.php:125
+msgid "Reviewed"
+msgstr ""
+
+#: includes/render/class-preset-library.php:135
+msgid "Showcase"
+msgstr ""
+
+#: includes/render/class-preset-store.php:207
+msgid "Give the preset a name."
+msgstr ""
+
+#: includes/render/class-preset-store.php:214
+msgid "The card has no elements to save."
+msgstr ""
+
+#. translators: %d: maximum number of saved presets.
+#: includes/render/class-preset-store.php:225
+#, php-format
+msgid "A site can save up to %d presets. Delete one to save another."
+msgstr ""
+
+#: includes/render/class-preset-store.php:258
+msgid "That preset is not a saved preset."
+msgstr ""
+
+#: includes/render/class-preset-store.php:286
+msgid "Name to save the card under."
+msgstr ""
+
+#: includes/render/class-preset-store.php:291
+msgid "The card element stack to save."
+msgstr ""
+
+#: includes/render/class-renderer.php:271
+#: includes/render/class-renderer.php:848
+msgid "carousel"
+msgstr ""
+
+#. translators: 1: slide position, 2: total number of slides.
+#: includes/render/class-renderer.php:301
+#: includes/render/class-renderer.php:822
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/render/class-renderer.php:308
+#: includes/render/class-renderer.php:865
+msgid "slide"
+msgstr ""
+
+#: includes/render/class-renderer.php:416
+#: includes/render/class-renderer.php:853
+msgid "Start automatic slide rotation"
+msgstr ""
+
+#: includes/render/class-renderer.php:417
+#: includes/render/class-renderer.php:418
+#: includes/render/class-renderer.php:854
+#: includes/render/class-renderer.php:855
+msgid "Stop automatic slide rotation"
+msgstr ""
+
+#: includes/render/class-renderer.php:437
+#: includes/render/class-renderer.php:878
+msgid "Previous products"
+msgstr ""
+
+#: includes/render/class-renderer.php:438
+#: includes/render/class-renderer.php:879
+msgid "Next products"
+msgstr ""
+
+#: includes/render/class-renderer.php:476
+#: includes/render/class-renderer.php:899
+msgid "Choose which products to display"
+msgstr ""
+
+#. translators: %d: position of the pagination control, starting at one.
+#: includes/render/class-renderer.php:557
+#, php-format
+msgid "Show products %d"
+msgstr ""
+
+#: includes/render/class-renderer.php:664
+#: includes/traits/trait-carousel-controls.php:98
+#: includes/traits/trait-query-controls.php:46
+#: includes/traits/trait-query-controls.php:64
+msgid "Products"
+msgstr ""
+
+#: includes/render/class-renderer.php:835
+msgid "No products match this query yet."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:47
+#: includes/traits/trait-style-controls.php:62
+msgid "Card"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:57
+msgid "Card layout"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:61
+msgid "Start from a preset"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:62
+msgid "Build it myself"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:70
+msgid "Preset"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:75
+msgid "Presets are element arrangements, not skins. Colours and type still come from the Style tab, so a preset always looks like your site."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:82
+msgid "Elements"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:88
+msgid "Drag to reorder. Each element can sit in the image area, the content area, or the hover overlay."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:95
+msgid "Save this card as a preset"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:97
+msgid "Preset name"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:108
+msgid "Save preset"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:111
+msgid "Saved presets are shared by every carousel on this site. Saving under an existing name replaces that preset."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:119
+msgid "Delete this saved preset"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:122
+msgid "Only presets you saved can be deleted. Carousels using a deleted preset switch to Classic."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:143
+msgid "Element"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:153
+msgid "Zone"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:163
+msgid "Show"
+msgstr ""
+
+#. translators: %s: device name, such as Mobile.
+#: includes/traits/trait-card-controls.php:175
+#, php-format
+msgid "Hide on %s"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:188
+msgid "Image size"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:199
+msgid "Flip to gallery image on hover"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:203
+msgid "Only products with a gallery image will flip."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:210
+msgid "HTML tag"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:221
+msgid "Word limit"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:226
+msgid "Zero shows the full text."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:233
+msgid "Badge shows"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:237
+msgid "A word"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:238
+msgid "The discount"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:247
+msgid "Badge text"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:260
+msgid "Show when in stock"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:264
+msgid "Turn this off to badge only low and out of stock products."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:271
+msgid "Show with no reviews"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:39
+msgid "Layout"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:47
+msgid "Columns"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:69
+msgid "Gap"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:96
+msgid "Accessible label"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:99
+msgid "Names the carousel for screen reader users, for example \"Best sellers\". Every carousel on a page should have a different one."
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:118
+msgid "Carousel"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:126
+msgid "Arrows"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:135
+msgid "Arrow style"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:139
+msgid "Chevron"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:140
+msgid "Arrow"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:141
+msgid "Caret"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:142
+msgid "Circle"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:143
+#: includes/traits/trait-style-controls.php:192
+msgid "Square"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:153
+msgid "Arrow position"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:157
+msgid "Outside"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:158
+msgid "Inside"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:159
+msgid "Above, right"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:160
+msgid "Above, split"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:161
+msgid "Below, centred"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:162
+msgid "Below, split"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:171
+msgid "Pagination"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:175
+#: includes/traits/trait-motion-controls.php:67
+msgid "None"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:176
+msgid "Dots"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:177
+msgid "Fraction"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:178
+msgid "Progress bar"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:187
+msgid "Drag to scroll"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:197
+msgid "Free scrolling"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:207
+msgid "Edge resistance"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:222
+msgid "How far a drag stretches past the first or last product. Lower feels firmer; zero stops dead at the edge."
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:229
+msgid "Loop"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:238
+msgid "Autoplay"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:242
+msgid "A visible pause button is always added, and autoplay is switched off for visitors who ask for reduced motion."
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:249
+msgid "Autoplay delay"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:270
+msgid "Pause on hover"
+msgstr ""
+
+#: includes/traits/trait-carousel-controls.php:280
+msgid "Transition speed"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:55
+msgid "Motion"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:63
+msgid "Hover effect"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:68
+msgid "Zoom image"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:69
+msgid "Lift card"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:70
+msgid "Tilt"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:71
+msgid "Overlay fade"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:72
+msgid "Slide content up"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:73
+msgid "Draw border"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:75
+msgid "Every effect also runs on keyboard focus, so it is never mouse-only."
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:82
+msgid "Zoom amount"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:106
+msgid "Lift distance"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:129
+msgid "Tilt angle"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:153
+msgid "Slide distance"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:176
+msgid "Border colour"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:188
+msgid "Border width"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:211
+msgid "Easing"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:216
+msgid "Smooth"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:217
+msgid "Snappy"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:218
+msgid "Gentle"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:219
+msgid "Standard"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:220
+msgid "Overshoot"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:221
+msgid "Linear"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:222
+msgid "Custom"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:244
+msgid "Custom curve"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:258
+msgid "Hover duration"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:281
+msgid "Entrance stagger"
+msgstr ""
+
+#: includes/traits/trait-motion-controls.php:296
+msgid "Delay between each card as the carousel scrolls into view. Zero reveals them together."
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:54
+msgid "Source"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:70
+msgid "The carousel shows these products in the order you choose them."
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:77
+msgid "Products to show"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:89
+msgid "Order by"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:100
+msgid "Order"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:104
+msgid "Descending"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:105
+msgid "Ascending"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:117
+msgid "Filter"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:127
+msgid "Categories"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:139
+msgid "Tags"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:151
+msgid "Product types"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:156
+msgid "Simple"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:157
+msgid "Variable"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:158
+msgid "Grouped"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:159
+msgid "External"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:168
+msgid "Hide out of stock"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:178
+msgid "Respect catalog visibility"
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:181
+msgid "Leave this on so products hidden from the catalog stay hidden here too."
+msgstr ""
+
+#: includes/traits/trait-query-controls.php:188
+msgid "Only products with an image"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:70
+#: includes/traits/trait-style-controls.php:226
+#: includes/traits/trait-style-controls.php:645
+#: includes/traits/trait-style-controls.php:674
+msgid "Background"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:81
+msgid "Content padding"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:99
+msgid "Space between elements"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:117
+#: includes/traits/trait-style-controls.php:238
+#: includes/traits/trait-style-controls.php:582
+#: includes/traits/trait-style-controls.php:701
+msgid "Corner radius"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:154
+msgid "Only visible when an element sits in the hover overlay zone."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:187
+msgid "Shape"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:191
+msgid "Original proportions"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:193
+msgid "Landscape (4:3)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:194
+msgid "Landscape (3:2)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:195
+msgid "Wide (16:9)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:196
+msgid "Portrait (3:4)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:198
+msgid "Square by default, so every card is the same height whatever shape the photographs are. Choose original proportions to let each image keep its own."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:208
+msgid "Fit"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:212
+msgid "Fill the shape (may crop)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:213
+msgid "Fit inside (may letterbox)"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:216
+msgid "Choose \"fit inside\" for products photographed on a white background, where cropping would cut the product."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:228
+msgid "Sits behind transparent images, and shows in the letterboxed area when the fit is \"fit inside\"."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:256
+msgid "Inset"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:265
+msgid "Padding around the image, so it sits inside the card rather than running to its edges."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:294
+#: includes/traits/trait-style-controls.php:634
+#: includes/traits/trait-style-controls.php:663
+msgid "Text"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:319
+#: includes/traits/trait-style-controls.php:628
+msgid "Normal"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:325
+#: includes/traits/trait-style-controls.php:343
+#: includes/traits/trait-style-controls.php:374
+#: includes/traits/trait-style-controls.php:775
+msgid "Colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:337
+#: includes/traits/trait-style-controls.php:657
+msgid "Hover"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:385
+msgid "Original price colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:387
+msgid "The struck-through price shown on sale products."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:420
+msgid "Star colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:431
+msgid "Empty star colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:433
+msgid "The unfilled part of the rating. Left empty it is a faded version of the surrounding text colour."
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:443
+msgid "Star size"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:466
+#: includes/traits/trait-style-controls.php:786
+msgid "Alignment"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:470
+#: includes/traits/trait-style-controls.php:790
+msgid "Left"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:474
+#: includes/traits/trait-style-controls.php:794
+msgid "Centre"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:478
+#: includes/traits/trait-style-controls.php:798
+msgid "Right"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:502
+msgid "Badges"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:518
+msgid "Sale background"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:529
+msgid "Sale text"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:540
+msgid "Stock background"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:552
+msgid "Stock text"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:563
+msgid "Distance from edge"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:611
+msgid "Button"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:688
+msgid "Padding"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:727
+msgid "Width"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:731
+msgid "Full width"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:732
+msgid "Fit to text"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:733
+msgid "Fit, centred"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:802
+msgid "Justified"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:815
+msgid "Space above"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:844
+msgid "Navigation"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:852
+msgid "Arrow size"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:871
+msgid "Arrow colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:883
+msgid "Arrow background"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:895
+msgid "Arrow colour on hover"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:907
+msgid "Arrow background on hover"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:919
+msgid "Arrow thickness"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:939
+msgid "Arrow corner radius"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:971
+msgid "Dot colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:984
+msgid "Active dot colour"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:996
+msgid "Dot size"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:1015
+msgid "Space above pagination"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:1034
+msgid "Progress bar height"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:1053
+msgid "Focus ring"
+msgstr ""
+
+#: includes/traits/trait-style-controls.php:1056
+msgid "The outline keyboard users see. It is never removed, only recoloured."
+msgstr ""
+
+#: widgets/class-product-carousel-widget.php:81
+msgid "Product Carousel"
+msgstr ""

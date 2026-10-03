@@ -1,0 +1,12 @@
+<wpml-config>
+	<elementor-widgets>
+		<widget name="loopkit-product-carousel">
+			<fields>
+				<field type="LoopKit: carousel name for screen readers" editor_type="LINE">loopkit_label</field>
+			</fields>
+			<fields-in-item items_of="loopkit_card_stack">
+				<field type="LoopKit: sale badge text" editor_type="LINE">badge_text</field>
+			</fields-in-item>
+		</widget>
+	</elementor-widgets>
+</wpml-config>

@@ -1,0 +1,345 @@
+// Carousel layout, controls and entrance motion.
+// Columns and gaps are CSS only. Swiper runs with slidesPerView "auto" and
+// measures whatever this produces, so changing columns or crossing a breakpoint
+// never re-initialises the carousel.
+// @since 1.0.0
+
+.loopkit-carousel {
+	position: relative;
+	display: block;
+	// The carousel measures itself, so the arrow gutter answers to how much room
+	// this carousel actually has rather than how wide the window is. A carousel
+	// in a narrow sidebar on a desktop gets the same treatment as one on a
+	// phone, and a site with customised Elementor breakpoints needs no special
+	// case.
+	container-type: inline-size;
+	container-name: loopkit-carousel;
+}
+
+.loopkit-carousel__viewport {
+	overflow: hidden;
+	margin-inline: 0;
+	list-style: none;
+	touch-action: pan-y;
+}
+
+.loopkit-carousel__track {
+	display: flex;
+	box-sizing: content-box;
+	width: 100%;
+	height: 100%;
+	transition-property: transform;
+}
+
+.loopkit-carousel__slide {
+	position: relative;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: calc((100% - (var(--loopkit-columns) - 1) * var(--loopkit-gap)) / var(--loopkit-columns));
+	height: auto;
+}
+
+// The gap trails each slide rather than leading it. Swiper counts a slide's
+// margins as part of its size but positions each slide by the sizes before it,
+// so a leading margin leaves every snap one gap short and adds a phantom final
+// snap (an extra pagination dot). A trailing margin keeps both sums equal.
+
+.loopkit-carousel__slide:not(:last-child) {
+	margin-inline-end: var(--loopkit-gap);
+}
+
+// Staggered entrance.
+// The hidden state is applied only once the script has claimed the carousel, so
+// a failed script leaves every slide visible rather than blank.
+
+.loopkit-carousel[data-loopkit-stagger] .loopkit-carousel__slide {
+	opacity: 0;
+	transform: translate3d(0, 12px, 0);
+	transition:
+		opacity var(--loopkit-transition-duration) var(--loopkit-transition-easing),
+		transform var(--loopkit-transition-duration) var(--loopkit-transition-easing);
+	transition-delay: calc(var(--loopkit-index, 0) * var(--loopkit-stagger-step));
+}
+
+.loopkit-carousel[data-loopkit-stagger][data-loopkit-ready] .loopkit-carousel__slide {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+// Controls.
+
+// LoopKit's own buttons are scoped under the carousel. Themes style every
+// <button> for their own filled buttons, :hover and :focus included, and
+// Kadence's `button:focus` sets text colour, background and a drop shadow.
+// An element-plus-state selector outranks a single class, so unscoped, a
+// focused arrow or dot became a small theme button with a white focus ring.
+
+.loopkit-carousel .loopkit-carousel__arrow,
+.loopkit-carousel .loopkit-carousel__rotation {
+	display: inline-flex;
+	box-sizing: border-box;
+	width: var(--loopkit-control-size, 40px);
+	height: var(--loopkit-control-size, 40px);
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	background: var(--loopkit-control-background, transparent);
+	box-shadow: none;
+	color: var(--loopkit-control-color, currentcolor);
+	cursor: pointer;
+	transition: opacity var(--loopkit-transition-duration) var(--loopkit-transition-easing);
+}
+
+.loopkit-carousel__arrow[disabled],
+.loopkit-carousel__arrow[aria-disabled="true"] {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.loopkit-carousel__arrow-icon {
+	display: block;
+	width: 40%;
+	height: 40%;
+	border-top: var(--loopkit-arrow-weight, 2px) solid currentcolor;
+	border-inline-end: var(--loopkit-arrow-weight, 2px) solid currentcolor;
+}
+
+.loopkit-carousel__arrow--prev .loopkit-carousel__arrow-icon {
+	transform: rotate(-135deg);
+}
+
+.loopkit-carousel__arrow--next .loopkit-carousel__arrow-icon {
+	transform: rotate(45deg);
+}
+
+// Arrow styles. Each is a treatment of the same chevron, so the six differ in
+// their frame rather than in what they mean.
+
+.loopkit-carousel--arrow-arrow .loopkit-carousel__arrow-icon {
+	position: relative;
+}
+
+.loopkit-carousel--arrow-arrow .loopkit-carousel__arrow-icon::after {
+	position: absolute;
+	top: 50%;
+	right: -30%;
+	width: 140%;
+	height: var(--loopkit-arrow-weight, 2px);
+	background: currentcolor;
+	content: "";
+	transform: translateY(-50%) rotate(-45deg);
+	transform-origin: center;
+}
+
+.loopkit-carousel--arrow-caret .loopkit-carousel__arrow-icon {
+	width: 0;
+	height: 0;
+	border: 0;
+	border-block: 0.4em solid transparent;
+	transform: none;
+}
+
+.loopkit-carousel--arrow-caret .loopkit-carousel__arrow--prev .loopkit-carousel__arrow-icon {
+	border-inline-end: 0.5em solid currentcolor;
+}
+
+.loopkit-carousel--arrow-caret .loopkit-carousel__arrow--next .loopkit-carousel__arrow-icon {
+	border-inline-start: 0.5em solid currentcolor;
+}
+
+.loopkit-carousel--arrow-circle .loopkit-carousel__arrow {
+	border: var(--loopkit-arrow-weight, 2px) solid currentcolor;
+	border-radius: 50%;
+}
+
+.loopkit-carousel--arrow-square .loopkit-carousel__arrow {
+	border: var(--loopkit-arrow-weight, 2px) solid currentcolor;
+	border-radius: var(--loopkit-radius);
+}
+
+.loopkit-carousel--arrow-minimal {
+	--loopkit-arrow-weight: 1px;
+}
+
+.loopkit-carousel--arrow-minimal .loopkit-carousel__arrow {
+	width: auto;
+	height: auto;
+}
+
+// Arrow positions.
+
+.loopkit-carousel__arrows {
+	display: flex;
+	gap: var(--loopkit-control-gap, 8px);
+	align-items: center;
+}
+
+.loopkit-carousel--arrows-outside .loopkit-carousel__arrows,
+.loopkit-carousel--arrows-inside .loopkit-carousel__arrows {
+	position: absolute;
+	inset-inline: 0;
+	top: var(--loopkit-arrows-top, 50%);
+	display: flex;
+	justify-content: space-between;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.loopkit-carousel--arrows-outside .loopkit-carousel__arrow,
+.loopkit-carousel--arrows-inside .loopkit-carousel__arrow {
+	pointer-events: auto;
+}
+
+// Outside arrows reserve their own gutter instead of hanging past the carousel.
+// Overhanging looks right until the carousel sits in a full-width container,
+// where the arrows push the document wider than the viewport and the whole
+// page scrolls sideways.
+.loopkit-carousel--arrows-outside .loopkit-carousel__viewport {
+	margin-inline: calc(var(--loopkit-control-size) + var(--loopkit-control-gap));
+}
+
+.loopkit-carousel--arrows-top-right .loopkit-carousel__arrows {
+	justify-content: flex-end;
+	margin-block-end: var(--loopkit-control-gap, 8px);
+	order: -1;
+}
+
+.loopkit-carousel--arrows-top-split .loopkit-carousel__arrows,
+.loopkit-carousel--arrows-bottom-split .loopkit-carousel__arrows {
+	justify-content: space-between;
+}
+
+.loopkit-carousel--arrows-bottom-center .loopkit-carousel__arrows,
+.loopkit-carousel--arrows-bottom-split .loopkit-carousel__arrows {
+	margin-block-start: var(--loopkit-control-gap, 8px);
+}
+
+.loopkit-carousel--arrows-bottom-center .loopkit-carousel__arrows {
+	justify-content: center;
+}
+
+.loopkit-carousel--arrows-top-right,
+.loopkit-carousel--arrows-top-split {
+	display: flex;
+	flex-direction: column;
+}
+
+// Once the carousel is narrow that gutter costs about a quarter of its width,
+// so the arrows move over the carousel instead of beside it. They are not
+// hidden: swipe is not a keyboard gesture, and the arrows are the only other
+// way through the carousel.
+@container loopkit-carousel (max-width: 480px) {
+
+	.loopkit-carousel--arrows-outside .loopkit-carousel__viewport {
+		margin-inline: 0;
+	}
+}
+
+// Where container queries are unavailable, fall back to the viewport. Scoped to
+// that case so the two never disagree about a wide carousel on a narrow window.
+@supports not (container-type: inline-size) {
+
+	@media (max-width: 767px) {
+
+		.loopkit-carousel--arrows-outside .loopkit-carousel__viewport {
+			margin-inline: 0;
+		}
+	}
+}
+
+// The rotation control sits first in the DOM so it is reachable before the
+// slides, as WCAG 2.2.2 intends.
+
+.loopkit-carousel--has-rotation {
+	padding-block-start: calc(var(--loopkit-control-size, 40px) + var(--loopkit-control-gap, 8px));
+}
+
+.loopkit-carousel .loopkit-carousel__rotation {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	z-index: 5;
+}
+
+.loopkit-carousel__rotation-icon {
+	display: block;
+	width: 30%;
+	height: 40%;
+	border-inline: var(--loopkit-arrow-weight, 2px) solid currentcolor;
+}
+
+.loopkit-carousel__rotation[aria-pressed="true"] .loopkit-carousel__rotation-icon {
+	width: 0;
+	height: 0;
+	border: 0;
+	border-block: 0.35em solid transparent;
+	border-inline-start: 0.5em solid currentcolor;
+}
+
+// Pagination. The controls themselves are real buttons drawn by the frontend.
+
+.loopkit-carousel__pagination {
+	display: flex;
+	gap: var(--loopkit-control-gap, 8px);
+	align-items: center;
+	justify-content: center;
+	margin-block-start: var(--loopkit-pagination-offset, 16px);
+}
+
+// WCAG 2.5.8 wants a 24px target. The dot stays the size the Style tab sets;
+// padding grows the button around it, and the clipped background keeps the
+// visible dot where it was. The row gap shrinks by the same amount so the dots
+// do not drift apart.
+
+.loopkit-carousel__pagination--bullets {
+	gap: max(0px, calc(var(--loopkit-control-gap, 8px) + var(--loopkit-bullet-size, 10px) - 24px));
+}
+
+.loopkit-carousel .loopkit-carousel__bullet {
+	box-sizing: content-box;
+	// The dot is drawn by its background, so a theme's white button text is
+	// invisible here, but the focus ring defaults to it and a white ring on a
+	// light page is no ring at all. Take the carousel's text colour instead.
+	color: inherit;
+	box-shadow: none;
+	width: var(--loopkit-bullet-size, 10px);
+	height: var(--loopkit-bullet-size, 10px);
+	padding: max(0px, calc((24px - var(--loopkit-bullet-size, 10px)) / 2));
+	border: 0;
+	border-radius: 50%;
+	background: var(--loopkit-bullet-color, currentcolor);
+	background-clip: content-box;
+	cursor: pointer;
+	opacity: 0.3;
+	transition: opacity var(--loopkit-transition-duration) var(--loopkit-transition-easing);
+}
+
+.loopkit-carousel .loopkit-carousel__bullet[aria-current="true"] {
+	background: var(--loopkit-bullet-active-color, currentcolor);
+	background-clip: content-box;
+	opacity: 1;
+}
+
+.loopkit-carousel__pagination--progressbar {
+	display: block;
+	overflow: hidden;
+	height: var(--loopkit-progress-height, 4px);
+	border-radius: var(--loopkit-progress-height, 4px);
+	background: var(--loopkit-bullet-color, currentcolor);
+}
+
+.loopkit-carousel__progress {
+	display: block;
+	height: 100%;
+	background: var(--loopkit-bullet-active-color, currentcolor);
+	transform-origin: left center;
+}
+
+.loopkit-carousel__placeholder {
+	padding: var(--loopkit-card-padding, 16px);
+	border: 1px dashed currentcolor;
+	border-radius: var(--loopkit-radius);
+	opacity: 0.6;
+	text-align: center;
+}

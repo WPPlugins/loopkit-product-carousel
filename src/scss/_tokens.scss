@@ -1,0 +1,31 @@
+// The CSS custom property contract for a carousel wrapper.
+// Every styleable value lives here as a custom property with a sane default.
+// Elementor control changes set these properties on the wrapper, which means a
+// style change is a variable update rather than a re-render. Nothing outside
+// this file should hard-code a value that a control can change.
+// @since 1.0.0
+
+.loopkit-carousel {
+	--loopkit-columns: 4;
+	--loopkit-gap: 24px;
+	--loopkit-radius: 10px;
+
+	--loopkit-image-ratio: 1 / 1;
+	--loopkit-image-fit: cover;
+	--loopkit-image-radius: 0;
+	--loopkit-image-inset: 0;
+
+	--loopkit-rating-size: 1em;
+	--loopkit-rating-empty-opacity: 0.25;
+
+	--loopkit-transition-duration: 400ms;
+	--loopkit-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
+	--loopkit-stagger-step: 60ms;
+	--loopkit-stagger-delay: 0ms;
+
+	--loopkit-control-size: 40px;
+	--loopkit-control-gap: 8px;
+	--loopkit-focus-ring-width: 2px;
+	--loopkit-focus-ring-offset: 2px;
+	--loopkit-focus-ring-color: currentcolor;
+}

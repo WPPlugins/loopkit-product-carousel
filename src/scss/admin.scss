@@ -1,0 +1,408 @@
+// LoopKit admin page.
+// Scoped to .loopkit-admin so nothing reaches the rest of wp-admin.
+// System fonts only: WordPress.org does not allow remote fonts.
+// @since 1.0.0
+
+.loopkit-admin {
+	--lk-ink: #14171c;
+	--lk-muted: #545b66;
+	--lk-paper: #fff;
+	--lk-canvas: #edeff2;
+	--lk-line: #d5d9e0;
+	--lk-select: #3d5afe;
+	--lk-guide: #00866f;
+
+	max-width: 1120px;
+	margin-block-start: 24px;
+	color: var(--lk-ink);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.loopkit-admin a {
+	color: var(--lk-select);
+}
+
+.loopkit-admin .loopkit-admin__number {
+	font-variant-numeric: tabular-nums;
+}
+
+// Hero: the editor itself is the thing to show, framed the way Elementor frames
+// a selected element.
+
+.loopkit-admin .loopkit-admin__hero {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 48px;
+	align-items: center;
+	padding-block-end: 56px;
+	border-block-end: 1px solid var(--lk-line);
+}
+
+.loopkit-admin .loopkit-admin__title {
+	margin: 0 0 16px;
+	padding: 0;
+	color: var(--lk-ink);
+	font-size: 56px;
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	line-height: 1;
+}
+
+.loopkit-admin .loopkit-admin__lede {
+	max-width: 30em;
+	margin: 0 0 28px;
+	color: var(--lk-ink);
+	font-size: 19px;
+	line-height: 1.45;
+}
+
+.loopkit-admin .loopkit-admin__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+}
+
+.loopkit-admin .loopkit-admin__button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 1px solid var(--lk-ink);
+	border-radius: 4px;
+	background: var(--lk-paper);
+	color: var(--lk-ink);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.loopkit-admin .loopkit-admin__button:hover {
+	background: var(--lk-canvas);
+	color: var(--lk-ink);
+}
+
+.loopkit-admin .loopkit-admin__button--primary {
+	border-color: var(--lk-select);
+	background: var(--lk-select);
+	color: var(--lk-paper);
+}
+
+.loopkit-admin .loopkit-admin__button--primary:hover {
+	border-color: #2d47d6;
+	background: #2d47d6;
+	color: var(--lk-paper);
+}
+
+.loopkit-admin a:focus-visible,
+.loopkit-admin .loopkit-admin__button:focus-visible {
+	outline: 2px solid var(--lk-select);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.loopkit-admin .loopkit-admin__version {
+	margin: 20px 0 0;
+	color: var(--lk-muted);
+}
+
+.loopkit-admin .loopkit-admin__stage {
+	position: relative;
+	margin: 0;
+	padding: 6px;
+	outline: 2px solid var(--lk-select);
+	outline-offset: 0;
+}
+
+// The handle Elementor draws on a selected element.
+.loopkit-admin .loopkit-admin__stage::before {
+	content: "";
+	position: absolute;
+	inset-block-start: -8px;
+	inset-inline-start: 50%;
+	width: 36px;
+	height: 8px;
+	border-radius: 3px 3px 0 0;
+	background: var(--lk-select);
+	transform: translateX(-50%);
+}
+
+.loopkit-admin .loopkit-admin__stage img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+// Sections.
+
+.loopkit-admin .loopkit-admin__section {
+	padding-block: 48px;
+	border-block-end: 1px solid var(--lk-line);
+}
+
+.loopkit-admin .loopkit-admin__heading {
+	margin: 0 0 20px;
+	padding: 0;
+	color: var(--lk-ink);
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.loopkit-admin .loopkit-admin__note {
+	max-width: 60em;
+	margin: -8px 0 24px;
+	color: var(--lk-muted);
+	font-size: 15px;
+}
+
+// How it works: a real sequence, so it is numbered.
+
+.loopkit-admin .loopkit-admin__steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	counter-reset: loopkit-step;
+	list-style: none;
+}
+
+.loopkit-admin .loopkit-admin__step {
+	margin: 0;
+	counter-increment: loopkit-step;
+}
+
+.loopkit-admin .loopkit-admin__shot {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	margin-block-end: 16px;
+	border: 1px solid var(--lk-line);
+	border-radius: 4px;
+	object-fit: cover;
+	object-position: top left;
+}
+
+.loopkit-admin .loopkit-admin__step-title {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	margin: 0 0 6px;
+	color: var(--lk-ink);
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.loopkit-admin .loopkit-admin__step-title::before {
+	content: counter(loopkit-step);
+	color: var(--lk-select);
+	font-size: 17px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+}
+
+.loopkit-admin .loopkit-admin__step p {
+	margin: 0;
+	color: var(--lk-muted);
+}
+
+// Included features.
+
+.loopkit-admin .loopkit-admin__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 48px;
+	margin: 0;
+}
+
+.loopkit-admin .loopkit-admin__feature dt {
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.loopkit-admin .loopkit-admin__feature dd {
+	max-width: 44em;
+	margin: 0;
+	color: var(--lk-muted);
+}
+
+// Comparison table.
+
+.loopkit-admin .loopkit-admin__table-scroll {
+	overflow-x: auto;
+}
+
+.loopkit-admin .loopkit-admin__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.loopkit-admin .loopkit-admin__table th,
+.loopkit-admin .loopkit-admin__table td {
+	padding: 12px 16px;
+	border-block-end: 1px solid var(--lk-line);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.loopkit-admin .loopkit-admin__table thead th {
+	border-block-end: 2px solid var(--lk-ink);
+	font-weight: 700;
+}
+
+.loopkit-admin .loopkit-admin__table tbody th {
+	font-weight: 400;
+}
+
+.loopkit-admin .loopkit-admin__table .loopkit-admin__col {
+	width: 150px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.loopkit-admin .loopkit-admin__soon {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 1px 8px;
+	border: 1px solid var(--lk-line);
+	border-radius: 999px;
+	background: var(--lk-canvas);
+	color: var(--lk-muted);
+	font-size: 12px;
+	font-weight: 500;
+	vertical-align: 1px;
+}
+
+.loopkit-admin .loopkit-admin__value {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+.loopkit-admin .loopkit-admin__yes {
+	display: inline-block;
+	width: 13px;
+	height: 7px;
+	border-block-end: 2.5px solid var(--lk-guide);
+	border-inline-start: 2.5px solid var(--lk-guide);
+	transform: translateY(-3px) rotate(-45deg);
+}
+
+.loopkit-admin .loopkit-admin__no {
+	display: inline-block;
+	width: 12px;
+	height: 2px;
+	background: var(--lk-line);
+	vertical-align: middle;
+}
+
+.loopkit-admin .loopkit-admin__section .loopkit-admin__actions {
+	margin-block-start: 24px;
+}
+
+// Themes.
+
+.loopkit-admin .loopkit-admin__themes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.loopkit-admin .loopkit-admin__themes li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+// Changelog and help.
+
+.loopkit-admin .loopkit-admin__footer {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: 48px;
+	border-block-end: 0;
+}
+
+.loopkit-admin .loopkit-admin__release {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.loopkit-admin .loopkit-admin__changes {
+	margin: 0 0 24px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.loopkit-admin .loopkit-admin__changes li {
+	margin: 0 0 4px;
+}
+
+.loopkit-admin .loopkit-admin__aside {
+	padding: 24px;
+	background: var(--lk-canvas);
+}
+
+.loopkit-admin .loopkit-admin__links {
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.loopkit-admin .loopkit-admin__links li {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.loopkit-admin .loopkit-admin__facts {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding-block-start: 16px;
+	border-block-start: 1px solid var(--lk-line);
+}
+
+.loopkit-admin .loopkit-admin__facts div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.loopkit-admin .loopkit-admin__facts dt {
+	color: var(--lk-muted);
+}
+
+.loopkit-admin .loopkit-admin__facts dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+@media (max-width: 960px) {
+
+	.loopkit-admin .loopkit-admin__hero,
+	.loopkit-admin .loopkit-admin__footer {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.loopkit-admin .loopkit-admin__steps,
+	.loopkit-admin .loopkit-admin__features {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.loopkit-admin .loopkit-admin__title {
+		font-size: 40px;
+	}
+}

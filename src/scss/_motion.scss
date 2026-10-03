@@ -1,0 +1,88 @@
+// Hover effects and entrance motion.
+// Transform and opacity only — never width, height, top or margin, which force
+// layout on every frame. Each effect answers to :hover and :focus-within both,
+// so a keyboard user gets the same affordance a mouse user does, and every one
+// of them collapses under prefers-reduced-motion via the shared duration token.
+// @since 1.0.0
+
+.loopkit-card,
+.loopkit-card__image-media,
+.loopkit-card__zone--content {
+	transition:
+		transform var(--loopkit-transition-duration)
+		var(--loopkit-transition-easing),
+		box-shadow var(--loopkit-transition-duration)
+		var(--loopkit-transition-easing),
+		opacity var(--loopkit-transition-duration)
+		var(--loopkit-transition-easing);
+}
+
+.loopkit-card {
+	transform: translate3d(0, 0, 0);
+}
+
+.loopkit-carousel--hover-tilt .loopkit-card {
+	transform-style: preserve-3d;
+}
+
+.loopkit-carousel--hover-overlay .loopkit-card__zone--hover {
+	transform: translate3d(0, 0, 0);
+}
+
+// Zoom: the image grows inside a clipped frame, the card itself never moves.
+
+.loopkit-carousel--hover-zoom .loopkit-card:hover .loopkit-card__image-media--primary,
+.loopkit-carousel--hover-zoom .loopkit-card:focus-within .loopkit-card__image-media--primary {
+	transform: scale(var(--loopkit-zoom-scale, 1.06));
+}
+
+// Lift: the whole card rises and casts a deeper shadow.
+
+.loopkit-carousel--hover-lift .loopkit-card:hover,
+.loopkit-carousel--hover-lift .loopkit-card:focus-within {
+	box-shadow: var(--loopkit-lift-shadow, 0 12px 28px rgba(0, 0, 0, 0.16));
+	transform: translate3d(0, calc(var(--loopkit-lift-distance, 8px) * -1), 0);
+}
+
+// Tilt: a small perspective rotation, kept subtle enough to read as physical.
+
+.loopkit-carousel--hover-tilt .loopkit-card:hover,
+.loopkit-carousel--hover-tilt .loopkit-card:focus-within {
+	transform:
+		perspective(900px) rotateX(var(--loopkit-tilt-angle, 4deg))
+		translate3d(0, -2px, 0);
+}
+
+// Slide up: the content area rises to meet the pointer.
+
+.loopkit-carousel--hover-slide-up .loopkit-card:hover .loopkit-card__zone--content,
+.loopkit-carousel--hover-slide-up .loopkit-card:focus-within .loopkit-card__zone--content {
+	transform: translate3d(0, calc(var(--loopkit-slide-distance, 10px) * -1), 0);
+}
+
+// Border draw: an outline scales in from the centre rather than appearing.
+
+.loopkit-carousel--hover-border .loopkit-card::after {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	border:
+		var(--loopkit-draw-width, 2px) solid
+		var(--loopkit-draw-color, currentcolor);
+	border-radius: inherit;
+	content: "";
+	opacity: 0;
+	transform: scale(0.96);
+	transition:
+		opacity var(--loopkit-transition-duration)
+		var(--loopkit-transition-easing),
+		transform var(--loopkit-transition-duration)
+		var(--loopkit-transition-easing);
+	pointer-events: none;
+}
+
+.loopkit-carousel--hover-border .loopkit-card:hover::after,
+.loopkit-carousel--hover-border .loopkit-card:focus-within::after {
+	opacity: 1;
+	transform: scale(1);
+}

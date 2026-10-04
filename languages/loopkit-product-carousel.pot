@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.0.0\n"
+"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/loopkit-product-carousel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-26T21:49:54+00:00\n"
+"POT-Creation-Date: 2026-10-04T10:52:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: loopkit-product-carousel\n"
@@ -142,300 +142,310 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/class-admin-page.php:110
-#: includes/class-admin-page.php:111
-#: includes/class-admin-page.php:518
-#: includes/class-admin-page.php:628
+#: includes/class-admin-page.php:118
+#: includes/class-admin-page.php:119
+#: includes/class-admin-page.php:526
+#: includes/class-admin-page.php:638
 #: includes/class-elementor.php:75
 msgid "LoopKit"
 msgstr ""
 
-#: includes/class-admin-page.php:176
-#: includes/class-admin-page.php:224
+#: includes/class-admin-page.php:184
+#: includes/class-admin-page.php:232
 msgid "Get started"
 msgstr ""
 
-#: includes/class-admin-page.php:221
+#: includes/class-admin-page.php:229
 msgid "LoopKit is ready."
 msgstr ""
 
-#: includes/class-admin-page.php:222
+#: includes/class-admin-page.php:230
 msgid "Edit any page with Elementor and search the widgets for Product Carousel."
 msgstr ""
 
-#: includes/class-admin-page.php:226
+#: includes/class-admin-page.php:234
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-admin-page.php:241
+#: includes/class-admin-page.php:249
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-admin-page.php:317
+#: includes/class-admin-page.php:325
 msgid "Live editing"
 msgstr ""
 
-#: includes/class-admin-page.php:318
+#: includes/class-admin-page.php:326
 msgid "Every control redraws the carousel in the Elementor canvas as you change it. No reloads, no shortcodes."
 msgstr ""
 
-#: includes/class-admin-page.php:321
+#: includes/class-admin-page.php:329
 msgid "Card Builder"
 msgstr ""
 
-#: includes/class-admin-page.php:322
+#: includes/class-admin-page.php:330
 msgid "Eight elements across the image, content and hover zones, in any order. Hide any of them on the devices you choose."
 msgstr ""
 
-#: includes/class-admin-page.php:325
+#: includes/class-admin-page.php:333
 msgid "Presets you can save"
 msgstr ""
 
-#: includes/class-admin-page.php:326
+#: includes/class-admin-page.php:334
 msgid "Start from eight built-in cards, or save your own and use it on every carousel on the site."
 msgstr ""
 
-#: includes/class-admin-page.php:329
+#: includes/class-admin-page.php:337
 msgid "Six product sources"
 msgstr ""
 
-#: includes/class-admin-page.php:330
+#: includes/class-admin-page.php:338
 msgid "Recent, featured, on sale, best selling, top rated, or products you pick by hand, with category, tag and stock filters."
 msgstr ""
 
-#: includes/class-admin-page.php:333
+#: includes/class-admin-page.php:341
 msgid "Accessible by default"
 msgstr ""
 
-#: includes/class-admin-page.php:334
+#: includes/class-admin-page.php:342
 msgid "Keyboard, screen reader and visible focus support to WCAG AA, with a pause button whenever autoplay runs."
 msgstr ""
 
-#: includes/class-admin-page.php:337
+#: includes/class-admin-page.php:345
 msgid "Motion with restraint"
 msgstr ""
 
-#: includes/class-admin-page.php:338
+#: includes/class-admin-page.php:346
 msgid "Six hover effects and a staggered entrance, switched off for visitors who ask for reduced motion."
 msgstr ""
 
-#: includes/class-admin-page.php:341
+#: includes/class-admin-page.php:349
 msgid "Light on the page"
 msgstr ""
 
-#: includes/class-admin-page.php:342
+#: includes/class-admin-page.php:350
 msgid "Styles load only where a carousel is, and the carousel engine only when one scrolls into view. No jQuery."
 msgstr ""
 
-#: includes/class-admin-page.php:345
+#: includes/class-admin-page.php:353
 msgid "Ready for every language"
 msgstr ""
 
-#: includes/class-admin-page.php:346
+#: includes/class-admin-page.php:354
 msgid "Right-to-left layouts, translation files, and WPML and Polylang support."
 msgstr ""
 
-#: includes/class-admin-page.php:361
+#: includes/class-admin-page.php:369
 msgid "Live editing in the Elementor canvas"
 msgstr ""
 
-#: includes/class-admin-page.php:366
+#: includes/class-admin-page.php:374
 msgid "Card Builder with eight elements and three zones"
 msgstr ""
 
-#: includes/class-admin-page.php:371
+#: includes/class-admin-page.php:379
 msgid "Built-in card presets"
 msgstr ""
 
-#: includes/class-admin-page.php:376
+#: includes/class-admin-page.php:384
 msgid "Save your own presets"
 msgstr ""
 
-#: includes/class-admin-page.php:381
+#: includes/class-admin-page.php:389
 msgid "Six product sources with filters"
 msgstr ""
 
-#: includes/class-admin-page.php:386
+#: includes/class-admin-page.php:394
 msgid "WCAG AA accessibility, RTL, WPML and Polylang"
 msgstr ""
 
-#: includes/class-admin-page.php:391
+#: includes/class-admin-page.php:399
 msgid "Any Elementor Loop Item template as the slide"
 msgstr ""
 
-#: includes/class-admin-page.php:396
+#: includes/class-admin-page.php:404
 msgid "Different card designs by category, stock or sale"
 msgstr ""
 
-#: includes/class-admin-page.php:401
+#: includes/class-admin-page.php:409
 msgid "Ticker, multi-row, grid, vertical and coverflow layouts"
 msgstr ""
 
-#: includes/class-admin-page.php:406
+#: includes/class-admin-page.php:414
 msgid "AJAX add to cart, Quick View and variation swatches"
 msgstr ""
 
-#: includes/class-admin-page.php:411
+#: includes/class-admin-page.php:419
 msgid "Related, cross-sell, up-sell and recently viewed products"
 msgstr ""
 
-#: includes/class-admin-page.php:416
+#: includes/class-admin-page.php:424
 msgid "Replace WooCommerce related products and shop archives"
 msgstr ""
 
-#: includes/class-admin-page.php:421
+#: includes/class-admin-page.php:429
 msgid "Preset export, white label and role-based control locking"
 msgstr ""
 
-#: includes/class-admin-page.php:471
+#: includes/class-admin-page.php:479
 msgid "Included"
 msgstr ""
 
-#: includes/class-admin-page.php:476
+#: includes/class-admin-page.php:484
 msgid "Not included"
 msgstr ""
 
-#: includes/class-admin-page.php:493
+#: includes/class-admin-page.php:501
 msgid "Add the widget"
 msgstr ""
 
-#: includes/class-admin-page.php:494
+#: includes/class-admin-page.php:502
 msgid "Edit any page with Elementor and search the widgets for Product Carousel. It sits in the LoopKit group."
 msgstr ""
 
-#: includes/class-admin-page.php:496
+#: includes/class-admin-page.php:504
 msgid "The Elementor widget panel, searched for Product Carousel."
 msgstr ""
 
-#: includes/class-admin-page.php:499
+#: includes/class-admin-page.php:507
 msgid "Shape the card"
 msgstr ""
 
-#: includes/class-admin-page.php:500
+#: includes/class-admin-page.php:508
 msgid "Pick the products, then start from a preset or build the card yourself. The canvas redraws with every change."
 msgstr ""
 
-#: includes/class-admin-page.php:502
+#: includes/class-admin-page.php:510
 msgid "The Card Builder in the Elementor panel, listing the card elements."
 msgstr ""
 
-#: includes/class-admin-page.php:505
+#: includes/class-admin-page.php:513
 msgid "Publish"
 msgstr ""
 
-#: includes/class-admin-page.php:506
+#: includes/class-admin-page.php:514
 msgid "Visitors get the carousel you saw in the editor, fast and usable with a keyboard or a screen reader."
 msgstr ""
 
-#: includes/class-admin-page.php:508
+#: includes/class-admin-page.php:516
 msgid "A published LoopKit product carousel on a store page."
 msgstr ""
 
-#: includes/class-admin-page.php:519
+#: includes/class-admin-page.php:527
 msgid "Build WooCommerce product carousels inside Elementor, and watch every change land on the canvas as you make it."
 msgstr ""
 
-#: includes/class-admin-page.php:521
+#: includes/class-admin-page.php:529
 msgid "Add a carousel to a page"
 msgstr ""
 
-#: includes/class-admin-page.php:522
+#: includes/class-admin-page.php:530
 msgid "Read the documentation"
 msgstr ""
 
-#: includes/class-admin-page.php:522
-#: includes/class-admin-page.php:624
-#: includes/class-admin-page.php:625
+#: includes/class-admin-page.php:530
+#: includes/class-admin-page.php:531
+#: includes/class-admin-page.php:633
+#: includes/class-admin-page.php:634
+#: includes/class-admin-page.php:635
 msgid "(opens in a new tab)"
 msgstr ""
 
+#: includes/class-admin-page.php:531
+msgid "Watch the one-minute tour"
+msgstr ""
+
 #. translators: %s: plugin version number.
-#: includes/class-admin-page.php:528
+#: includes/class-admin-page.php:537
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:545
 msgid "The Elementor editor with a LoopKit product carousel selected and its settings open in the panel."
 msgstr ""
 
-#: includes/class-admin-page.php:542
+#: includes/class-admin-page.php:551
 msgid "How it works"
 msgstr ""
 
-#: includes/class-admin-page.php:557
+#: includes/class-admin-page.php:566
 msgid "Included, free"
 msgstr ""
 
-#: includes/class-admin-page.php:569
+#: includes/class-admin-page.php:578
 msgid "Free and Pro"
 msgstr ""
 
-#: includes/class-admin-page.php:570
+#: includes/class-admin-page.php:579
 msgid "Everything above stays free. Pro is in development and adds tools for agencies and larger stores."
 msgstr ""
 
-#: includes/class-admin-page.php:573
+#: includes/class-admin-page.php:582
 msgid "Features in LoopKit Free and LoopKit Pro"
 msgstr ""
 
-#: includes/class-admin-page.php:576
+#: includes/class-admin-page.php:585
 msgid "Feature"
 msgstr ""
 
-#: includes/class-admin-page.php:577
+#: includes/class-admin-page.php:586
 msgid "Free"
 msgstr ""
 
-#: includes/class-admin-page.php:578
+#: includes/class-admin-page.php:587
 msgid "Pro"
 msgstr ""
 
-#: includes/class-admin-page.php:578
+#: includes/class-admin-page.php:587
 msgid "Coming soon"
 msgstr ""
 
-#: includes/class-admin-page.php:592
+#: includes/class-admin-page.php:601
 msgid "Pro is not released yet, and nothing on this page is for sale. The free version is complete as it is."
 msgstr ""
 
-#: includes/class-admin-page.php:596
+#: includes/class-admin-page.php:605
 msgid "Tested themes"
 msgstr ""
 
-#: includes/class-admin-page.php:597
+#: includes/class-admin-page.php:606
 msgid "Every release is checked on these five. Other themes work too; these are the ones between them that cover how a theme usually gets in the way."
 msgstr ""
 
-#: includes/class-admin-page.php:607
+#: includes/class-admin-page.php:616
 msgid "Changelog"
 msgstr ""
 
-#: includes/class-admin-page.php:609
+#: includes/class-admin-page.php:618
 msgid "No changes recorded yet."
 msgstr ""
 
-#: includes/class-admin-page.php:622
+#: includes/class-admin-page.php:631
 msgid "Help and details"
 msgstr ""
 
-#: includes/class-admin-page.php:624
+#: includes/class-admin-page.php:633
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-admin-page.php:625
+#: includes/class-admin-page.php:634
+msgid "Video tour"
+msgstr ""
+
+#: includes/class-admin-page.php:635
 msgid "Get support"
 msgstr ""
 
-#: includes/class-admin-page.php:629
+#: includes/class-admin-page.php:639
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/class-admin-page.php:630
+#: includes/class-admin-page.php:640
 msgid "Elementor"
 msgstr ""
 
-#: includes/class-admin-page.php:631
+#: includes/class-admin-page.php:641
 msgid "WordPress"
 msgstr ""
 

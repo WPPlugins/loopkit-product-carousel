@@ -4,7 +4,7 @@ Tags: woocommerce, elementor, product carousel, product slider, woocommerce slid
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,6 +15,10 @@ An Elementor-native WooCommerce product carousel. Build it in the editor, watch 
 **Your product carousel should not be a guessing game.** 🎠
 
 You drop in a carousel widget, set a few options, and then... reload. Squint. Reload again. The editor shows one thing, the live page shows another, and the client is waiting.
+
+Watch it work in one minute:
+
+https://youtu.be/lsB9G_2hmTQ
 
 LoopKit fixes that. It adds **one Elementor widget** that builds a WooCommerce product carousel **live in the canvas**. Change a control and the carousel redraws instantly — same markup, same CSS, same result your customers will see. No reload. No preview tab. No shortcode to paste.
 
@@ -132,6 +136,9 @@ Yes. Each carousel is independent.
 7. The LoopKit page: a quick start, what is included, the tested themes and the changelog.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added a link to the one-minute video tour on the LoopKit page.
 
 = 1.0.0 =
 * A Product Carousel widget for Elementor that redraws in the canvas as you change any control.

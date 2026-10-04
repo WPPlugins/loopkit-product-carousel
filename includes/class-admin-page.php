@@ -74,6 +74,14 @@ class Admin_Page {
 	 */
 	const SUPPORT_URL = 'https://modinatheme.com/support/';
 
+	/**
+	 * One-minute video tour.
+	 *
+	 * @since 1.0.1
+	 * @var   string
+	 */
+	const VIDEO_URL = 'https://youtu.be/lsB9G_2hmTQ';
+
 
 	/**
 	 * The admin screen hook suffix returned by `add_menu_page()`.
@@ -520,6 +528,7 @@ class Admin_Page {
 					<p class="loopkit-admin__actions">
 						<a class="loopkit-admin__button loopkit-admin__button--primary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Add a carousel to a page', 'loopkit-product-carousel' ); ?></a>
 						<a class="loopkit-admin__button" href="<?php echo esc_url( self::DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the documentation', 'loopkit-product-carousel' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'loopkit-product-carousel' ); ?></span></a>
+						<a class="loopkit-admin__button" href="<?php echo esc_url( self::VIDEO_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Watch the one-minute tour', 'loopkit-product-carousel' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'loopkit-product-carousel' ); ?></span></a>
 					</p>
 					<p class="loopkit-admin__version">
 						<?php
@@ -622,6 +631,7 @@ class Admin_Page {
 					<h2 id="loopkit-help" class="loopkit-admin__heading"><?php esc_html_e( 'Help and details', 'loopkit-product-carousel' ); ?></h2>
 					<ul class="loopkit-admin__links">
 						<li><a href="<?php echo esc_url( self::DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'loopkit-product-carousel' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'loopkit-product-carousel' ); ?></span></a></li>
+						<li><a href="<?php echo esc_url( self::VIDEO_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Video tour', 'loopkit-product-carousel' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'loopkit-product-carousel' ); ?></span></a></li>
 						<li><a href="<?php echo esc_url( self::SUPPORT_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get support', 'loopkit-product-carousel' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'loopkit-product-carousel' ); ?></span></a></li>
 					</ul>
 					<dl class="loopkit-admin__facts">

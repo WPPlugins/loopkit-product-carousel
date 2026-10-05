@@ -10,6 +10,8 @@ namespace LoopKit;
 
 use LoopKit\Card\Card_Renderer;
 use LoopKit\Render\Preset_Store;
+use LoopKit\Query\Term_Query;
+use LoopKit\Render\Term_Card_Renderer;
 use LoopKit\Render\Renderer;
 
 defined( 'ABSPATH' ) || exit;
@@ -119,6 +121,12 @@ class Preview {
 								return is_array( $value );
 							},
 						),
+						'type'     => array(
+							'description' => __( 'What the preview should return: products or terms.', 'loopkit-product-carousel' ),
+							'type'        => 'string',
+							'default'     => 'products',
+							'enum'        => array( 'products', 'terms' ),
+						),
 					),
 				),
 			)
@@ -151,6 +159,10 @@ class Preview {
 	public function get_preview( \WP_REST_Request $request ) {
 		$settings = (array) $request->get_param( 'settings' );
 
+		if ( 'terms' === $request->get_param( 'type' ) ) {
+			return rest_ensure_response( $this->get_term_preview( $settings ) );
+		}
+
 		$cards    = $this->renderer->get_card_renderer();
 		$stack    = $this->renderer->get_card_stack( $settings );
 		$products = $this->renderer->get_product_query()->get_products(
@@ -168,6 +180,31 @@ class Preview {
 				'products' => $payload,
 				'total'    => count( $payload ),
 			)
+		);
+	}
+
+	/**
+	 * The payload a category carousel needs to draw itself.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param array $settings Raw widget settings.
+	 * @return array{terms: array, total: int}
+	 */
+	private function get_term_preview( array $settings ) {
+		$query = new Term_Query();
+		$cards = new Term_Card_Renderer();
+		$card  = Term_Card_Renderer::widget_settings( $settings );
+
+		$payload = array();
+
+		foreach ( $query->get_terms( Term_Query::widget_settings( $settings ) ) as $term ) {
+			$payload[] = $cards->get_term_data( $term, $card );
+		}
+
+		return array(
+			'terms' => $payload,
+			'total' => count( $payload ),
 		);
 	}
 
@@ -203,6 +240,7 @@ class Preview {
 			'path'              => '/' . self::REST_NAMESPACE . self::REST_ROUTE,
 			'schema'            => $this->renderer->get_normalization_schema(),
 			'queryControls'     => array_values( Renderer::get_query_control_map() ),
+			'termControls'      => array_merge( Term_Query::get_control_names(), Term_Card_Renderer::get_control_names() ),
 			'stackControl'      => Card_Renderer::STACK_CONTROL,
 			'layoutControl'     => Card_Renderer::LAYOUT_CONTROL,
 			'presetControl'     => Card_Renderer::PRESET_CONTROL,

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.0.1\n"
+"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/loopkit-product-carousel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-04T10:52:59+00:00\n"
+"POT-Creation-Date: 2026-10-04T13:19:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: loopkit-product-carousel\n"
@@ -80,13 +80,13 @@ msgid "Image"
 msgstr ""
 
 #: includes/card/elements/class-price.php:45
-#: includes/query/class-product-query.php:448
+#: includes/query/class-product-query.php:507
 #: includes/traits/trait-style-controls.php:357
 msgid "Price"
 msgstr ""
 
 #: includes/card/elements/class-rating.php:45
-#: includes/query/class-product-query.php:450
+#: includes/query/class-product-query.php:509
 #: includes/traits/trait-style-controls.php:412
 msgid "Rating"
 msgstr ""
@@ -137,7 +137,7 @@ msgid "In stock"
 msgstr ""
 
 #: includes/card/elements/class-title.php:61
-#: includes/query/class-product-query.php:446
+#: includes/query/class-product-query.php:505
 #: includes/traits/trait-style-controls.php:302
 msgid "Title"
 msgstr ""
@@ -146,7 +146,7 @@ msgstr ""
 #: includes/class-admin-page.php:119
 #: includes/class-admin-page.php:526
 #: includes/class-admin-page.php:638
-#: includes/class-elementor.php:75
+#: includes/class-elementor.php:76
 msgid "LoopKit"
 msgstr ""
 
@@ -472,78 +472,102 @@ msgstr ""
 msgid "It needs the following to run:"
 msgstr ""
 
-#: includes/class-preview.php:115
+#: includes/class-preview.php:117
 msgid "Widget settings to build the preview from."
 msgstr ""
 
-#: includes/class-preview.php:222
+#: includes/class-preview.php:125
+msgid "What the preview should return: products or terms."
+msgstr ""
+
+#: includes/class-preview.php:260
 msgid "Give the preset a name first."
 msgstr ""
 
-#: includes/class-preview.php:223
+#: includes/class-preview.php:261
 msgid "Preset saved. Choose it from Preset on any carousel."
 msgstr ""
 
-#: includes/class-preview.php:224
+#: includes/class-preview.php:262
 msgid "The preset could not be saved."
 msgstr ""
 
-#: includes/class-preview.php:225
+#: includes/class-preview.php:263
 msgid "Only presets you saved can be deleted."
 msgstr ""
 
 #. translators: %s: name of the saved preset.
-#: includes/class-preview.php:227
+#: includes/class-preview.php:265
 #, php-format
 msgid "Delete the saved preset \"%s\"? Carousels using it will switch to Classic."
 msgstr ""
 
-#: includes/class-preview.php:228
+#: includes/class-preview.php:266
 msgid "Preset deleted."
 msgstr ""
 
-#: includes/class-preview.php:229
+#: includes/class-preview.php:267
 msgid "The preset could not be deleted."
 msgstr ""
 
-#: includes/query/class-product-query.php:427
+#: includes/query/class-product-query.php:439
 msgid "Recent products"
 msgstr ""
 
-#: includes/query/class-product-query.php:428
+#: includes/query/class-product-query.php:440
 msgid "Featured products"
 msgstr ""
 
-#: includes/query/class-product-query.php:429
+#: includes/query/class-product-query.php:441
 msgid "On sale"
 msgstr ""
 
-#: includes/query/class-product-query.php:430
+#: includes/query/class-product-query.php:442
 msgid "Best selling"
 msgstr ""
 
-#: includes/query/class-product-query.php:431
+#: includes/query/class-product-query.php:443
 msgid "Top rated"
 msgstr ""
 
-#: includes/query/class-product-query.php:432
+#: includes/query/class-product-query.php:444
 msgid "Manual selection"
 msgstr ""
 
-#: includes/query/class-product-query.php:445
+#: includes/query/class-product-query.php:504
 msgid "Date"
 msgstr ""
 
-#: includes/query/class-product-query.php:447
+#: includes/query/class-product-query.php:506
 msgid "Menu order"
 msgstr ""
 
-#: includes/query/class-product-query.php:449
+#: includes/query/class-product-query.php:508
 msgid "Popularity"
 msgstr ""
 
-#: includes/query/class-product-query.php:451
+#: includes/query/class-product-query.php:510
 msgid "Random"
+msgstr ""
+
+#: includes/query/class-term-query.php:119
+msgid "Name"
+msgstr ""
+
+#: includes/query/class-term-query.php:120
+msgid "Product count"
+msgstr ""
+
+#: includes/query/class-term-query.php:121
+msgid "Slug"
+msgstr ""
+
+#: includes/query/class-term-query.php:122
+msgid "Custom order"
+msgstr ""
+
+#: includes/query/class-term-query.php:123
+msgid "The order I chose"
 msgstr ""
 
 #: includes/render/class-preset-library.php:68
@@ -605,69 +629,78 @@ msgstr ""
 msgid "The card element stack to save."
 msgstr ""
 
-#: includes/render/class-renderer.php:271
-#: includes/render/class-renderer.php:848
+#: includes/render/class-renderer.php:326
+#: includes/render/class-renderer.php:927
 msgid "carousel"
 msgstr ""
 
 #. translators: 1: slide position, 2: total number of slides.
-#: includes/render/class-renderer.php:301
-#: includes/render/class-renderer.php:822
+#: includes/render/class-renderer.php:356
+#: includes/render/class-renderer.php:902
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: includes/render/class-renderer.php:308
-#: includes/render/class-renderer.php:865
+#: includes/render/class-renderer.php:363
+#: includes/render/class-renderer.php:944
 msgid "slide"
 msgstr ""
 
-#: includes/render/class-renderer.php:416
-#: includes/render/class-renderer.php:853
+#: includes/render/class-renderer.php:471
+#: includes/render/class-renderer.php:932
 msgid "Start automatic slide rotation"
 msgstr ""
 
-#: includes/render/class-renderer.php:417
-#: includes/render/class-renderer.php:418
-#: includes/render/class-renderer.php:854
-#: includes/render/class-renderer.php:855
+#: includes/render/class-renderer.php:472
+#: includes/render/class-renderer.php:473
+#: includes/render/class-renderer.php:933
+#: includes/render/class-renderer.php:934
 msgid "Stop automatic slide rotation"
 msgstr ""
 
-#: includes/render/class-renderer.php:437
-#: includes/render/class-renderer.php:878
+#: includes/render/class-renderer.php:492
+#: includes/render/class-renderer.php:957
 msgid "Previous products"
 msgstr ""
 
-#: includes/render/class-renderer.php:438
-#: includes/render/class-renderer.php:879
+#: includes/render/class-renderer.php:493
+#: includes/render/class-renderer.php:958
 msgid "Next products"
 msgstr ""
 
-#: includes/render/class-renderer.php:476
-#: includes/render/class-renderer.php:899
+#: includes/render/class-renderer.php:531
+#: includes/render/class-renderer.php:978
 msgid "Choose which products to display"
 msgstr ""
 
 #. translators: %d: position of the pagination control, starting at one.
-#: includes/render/class-renderer.php:557
+#: includes/render/class-renderer.php:612
 #, php-format
 msgid "Show products %d"
 msgstr ""
 
-#: includes/render/class-renderer.php:664
+#: includes/render/class-renderer.php:719
 #: includes/traits/trait-carousel-controls.php:98
-#: includes/traits/trait-query-controls.php:46
-#: includes/traits/trait-query-controls.php:64
+#: includes/traits/trait-query-controls.php:40
+#: includes/traits/trait-query-controls.php:58
 msgid "Products"
 msgstr ""
 
-#: includes/render/class-renderer.php:835
+#: includes/render/class-renderer.php:875
 msgid "No products match this query yet."
 msgstr ""
 
+#. translators: %s: number of products in a category.
+#: includes/render/class-term-card-renderer.php:162
+#, php-format
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/traits/trait-card-controls.php:47
 #: includes/traits/trait-style-controls.php:62
+#: includes/traits/trait-term-query-controls.php:164
 msgid "Card"
 msgstr ""
 
@@ -732,6 +765,7 @@ msgid "Zone"
 msgstr ""
 
 #: includes/traits/trait-card-controls.php:163
+#: includes/traits/trait-term-query-controls.php:50
 msgid "Show"
 msgstr ""
 
@@ -742,6 +776,7 @@ msgid "Hide on %s"
 msgstr ""
 
 #: includes/traits/trait-card-controls.php:188
+#: includes/traits/trait-term-query-controls.php:182
 msgid "Image size"
 msgstr ""
 
@@ -1043,79 +1078,85 @@ msgstr ""
 msgid "Delay between each card as the carousel scrolls into view. Zero reveals them together."
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:54
+#: includes/traits/trait-query-controls.php:48
 msgid "Source"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:70
+#: includes/traits/trait-query-controls.php:64
 msgid "The carousel shows these products in the order you choose them."
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:77
+#: includes/traits/trait-query-controls.php:71
 msgid "Products to show"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:89
+#: includes/traits/trait-query-controls.php:83
+#: includes/traits/trait-term-query-controls.php:109
 msgid "Order by"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:100
+#: includes/traits/trait-query-controls.php:94
+#: includes/traits/trait-term-query-controls.php:119
 msgid "Order"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:104
+#: includes/traits/trait-query-controls.php:98
+#: includes/traits/trait-term-query-controls.php:124
 msgid "Descending"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:105
+#: includes/traits/trait-query-controls.php:99
+#: includes/traits/trait-term-query-controls.php:123
 msgid "Ascending"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:117
+#: includes/traits/trait-query-controls.php:111
 msgid "Filter"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:127
+#: includes/traits/trait-query-controls.php:121
+#: includes/traits/trait-term-query-controls.php:40
+#: includes/traits/trait-term-query-controls.php:85
 msgid "Categories"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:139
+#: includes/traits/trait-query-controls.php:133
 msgid "Tags"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:151
+#: includes/traits/trait-query-controls.php:145
 msgid "Product types"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:156
+#: includes/traits/trait-query-controls.php:150
 msgid "Simple"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:157
+#: includes/traits/trait-query-controls.php:151
 msgid "Variable"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:158
+#: includes/traits/trait-query-controls.php:152
 msgid "Grouped"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:159
+#: includes/traits/trait-query-controls.php:153
 msgid "External"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:168
+#: includes/traits/trait-query-controls.php:162
 msgid "Hide out of stock"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:178
+#: includes/traits/trait-query-controls.php:172
 msgid "Respect catalog visibility"
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:181
+#: includes/traits/trait-query-controls.php:175
 msgid "Leave this on so products hidden from the catalog stay hidden here too."
 msgstr ""
 
-#: includes/traits/trait-query-controls.php:188
+#: includes/traits/trait-query-controls.php:182
 msgid "Only products with an image"
 msgstr ""
 
@@ -1384,6 +1425,94 @@ msgstr ""
 msgid "The outline keyboard users see. It is never removed, only recoloured."
 msgstr ""
 
+#: includes/traits/trait-term-query-controls.php:60
+msgid "Which ones"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:64
+msgid "All of them"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:65
+msgid "Top level only"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:66
+msgid "Children of one category"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:67
+msgid "The ones I choose"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:75
+msgid "Parent category"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:91
+msgid "Pair this with the ordering below to show them in the order you chose."
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:98
+msgid "Categories to show"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:133
+msgid "Hide empty categories"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:137
+msgid "A category with no products links to an empty page, so this is on by default."
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:144
+msgid "Only categories with an image"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:172
+msgid "Show image"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:186
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:187
+msgid "Medium"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:188
+msgid "Medium large"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:189
+msgid "Large"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:190
+msgid "WooCommerce thumbnail"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:191
+msgid "Full"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:200
+msgid "Name HTML tag"
+msgstr ""
+
+#: includes/traits/trait-term-query-controls.php:219
+msgid "Show product count"
+msgstr ""
+
 #: widgets/class-product-carousel-widget.php:81
 msgid "Product Carousel"
+msgstr ""
+
+#: widgets/class-term-carousel-widget.php:128
+msgid "Category Carousel"
+msgstr ""
+
+#: widgets/class-term-carousel-widget.php:259
+msgid "No categories match this query yet."
 msgstr ""

@@ -213,6 +213,16 @@ class Product_Query {
 			);
 		}
 
+		$registered = self::get_registered_sources();
+
+		if ( isset( $registered[ $settings['source'] ] ) ) {
+			$args = (array) $registered[ $settings['source'] ]->get_args( $args, $settings );
+
+			if ( empty( $args ) ) {
+				return array();
+			}
+		}
+
 		/**
 		 * Filters the arguments passed to `wc_get_products()`.
 		 *
@@ -295,7 +305,9 @@ class Product_Query {
 	private function normalize( array $settings ) {
 		$source = isset( $settings['source'] ) ? sanitize_key( $settings['source'] ) : 'recent';
 
-		if ( ! in_array( $source, self::SOURCES, true ) ) {
+		$registered = self::get_registered_sources();
+
+		if ( ! in_array( $source, self::SOURCES, true ) && ! array_key_exists( $source, $registered ) ) {
 			$source = 'recent';
 		}
 
@@ -423,7 +435,7 @@ class Product_Query {
 	 * @return array<string, string>
 	 */
 	public static function get_source_options() {
-		return array(
+		$options = array(
 			'recent'       => esc_html__( 'Recent products', 'loopkit-product-carousel' ),
 			'featured'     => esc_html__( 'Featured products', 'loopkit-product-carousel' ),
 			'on_sale'      => esc_html__( 'On sale', 'loopkit-product-carousel' ),
@@ -431,6 +443,53 @@ class Product_Query {
 			'top_rated'    => esc_html__( 'Top rated', 'loopkit-product-carousel' ),
 			'manual'       => esc_html__( 'Manual selection', 'loopkit-product-carousel' ),
 		);
+
+		foreach ( self::get_registered_sources() as $name => $source ) {
+			$options[ $name ] = esc_html( (string) $source->get_label() );
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Sources registered by other plugins, keyed by name.
+	 *
+	 * Validated on every read rather than cached: a plugin that registers late,
+	 * or one that is deactivated mid-request, must not leave a carousel asking
+	 * for a source nobody can answer.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return array<string, Query_Source>
+	 */
+	public static function get_registered_sources() {
+		/**
+		 * Filters the product sources available to the Source control.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param Query_Source[] $sources Source objects.
+		 */
+		$registered = apply_filters( 'loopkit_query_sources', array() );
+		$sources    = array();
+
+		foreach ( (array) $registered as $source ) {
+			if ( ! $source instanceof Query_Source ) {
+				continue;
+			}
+
+			$name = sanitize_key( (string) $source->get_name() );
+
+			// Built-in names win, so a third party cannot quietly change what
+			// "on sale" means for every carousel on the site.
+			if ( '' === $name || in_array( $name, self::SOURCES, true ) ) {
+				continue;
+			}
+
+			$sources[ $name ] = $source;
+		}
+
+		return $sources;
 	}
 
 	/**

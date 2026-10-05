@@ -24,13 +24,7 @@ defined( 'ABSPATH' ) || exit;
  */
 trait Query_Controls {
 
-	/**
-	 * Highest number of options a product or term select will offer.
-	 *
-	 * @since 1.0.0
-	 * @var   int
-	 */
-	protected static $loopkit_option_limit = 100;
+	use Panel_Options;
 
 	/**
 	 * Register the query section.
@@ -195,27 +189,6 @@ trait Query_Controls {
 	}
 
 	/**
-	 * Whether the panel is currently being built for the editor.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return bool
-	 */
-	protected function loopkit_is_building_panel() {
-		if ( is_admin() ) {
-			return true;
-		}
-
-		if ( ! class_exists( '\Elementor\Plugin' ) ) {
-			return false;
-		}
-
-		$elementor = \Elementor\Plugin::$instance;
-
-		return isset( $elementor->editor ) && $elementor->editor->is_edit_mode();
-	}
-
-	/**
 	 * Products offered by the manual selection control.
 	 *
 	 * @since 1.0.0
@@ -243,40 +216,6 @@ trait Query_Controls {
 			if ( $product instanceof \WC_Product ) {
 				$options[ $product->get_id() ] = $product->get_name();
 			}
-		}
-
-		return $options;
-	}
-
-	/**
-	 * Terms offered by a taxonomy filter control.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $taxonomy Taxonomy name.
-	 * @return array<string, string> Term slug to name.
-	 */
-	protected function loopkit_get_term_options( $taxonomy ) {
-		if ( ! $this->loopkit_is_building_panel() ) {
-			return array();
-		}
-
-		$terms = get_terms(
-			array(
-				'taxonomy'   => $taxonomy,
-				'hide_empty' => true,
-				'number'     => self::$loopkit_option_limit,
-			)
-		);
-
-		if ( is_wp_error( $terms ) ) {
-			return array();
-		}
-
-		$options = array();
-
-		foreach ( $terms as $term ) {
-			$options[ $term->slug ] = $term->name;
 		}
 
 		return $options;

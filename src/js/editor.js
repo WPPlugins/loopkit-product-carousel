@@ -334,6 +334,99 @@ export function products( view ) {
 }
 
 /**
+ * The settings a term payload depends on.
+ *
+ * @since 1.1.0
+ *
+ * @param {Object} settings Raw widget settings.
+ * @return {Object} Settings to send.
+ */
+function getTermPayloadSettings( settings ) {
+	return ( config.termControls || [] ).reduce( ( carry, key ) => {
+		if ( settings[ key ] !== undefined ) {
+			carry[ key ] = settings[ key ];
+		}
+
+		return carry;
+	}, {} );
+}
+
+/**
+ * Fetch the term payload for a widget, then redraw it.
+ *
+ * @since 1.1.0
+ *
+ * @param {string} id       Cache key for the widget.
+ * @param {string} hash     Query hash the request answers.
+ * @param {Object} settings Raw widget settings.
+ * @param {Object} view     Elementor widget view to redraw.
+ */
+function fetchTerms( id, hash, settings, view ) {
+	const apiFetch = window.wp && window.wp.apiFetch;
+
+	if ( ! apiFetch || inFlight.get( id ) === hash ) {
+		return;
+	}
+
+	inFlight.set( id, hash );
+
+	apiFetch( {
+		path: config.path,
+		method: 'POST',
+		data: { settings: getTermPayloadSettings( settings ), type: 'terms' },
+	} )
+		.then( ( response ) => {
+			cache.set( id, {
+				hash,
+				products: ( response && response.terms ) || [],
+			} );
+		} )
+		.catch( () => {
+			cache.set( id, { hash, products: [] } );
+		} )
+		.then( () => {
+			inFlight.delete( id );
+
+			if ( view && typeof view.render === 'function' ) {
+				view.render();
+			}
+		} );
+}
+
+/**
+ * The terms to draw for a category carousel.
+ *
+ * Same contract as products(): synchronous, keeps the previous terms on screen
+ * while a changed query is fetched.
+ *
+ * @since 1.1.0
+ *
+ * @param {Object} view Elementor widget view.
+ * @return {Array} Term payloads.
+ */
+export function terms( view ) {
+	const widgetId = getWidgetId( view );
+
+	if ( ! widgetId ) {
+		return [];
+	}
+
+	// Namespaced so a page holding both kinds of carousel cannot collide.
+	const id = 'terms:' + widgetId;
+	const settings = getSettings( view );
+	const hash = JSON.stringify( getTermPayloadSettings( settings ) );
+	const entry = cache.get( id );
+
+	if ( entry && entry.hash === hash ) {
+		return entry.products;
+	}
+
+	fetchTerms( id, hash, settings, view );
+
+	return entry ? entry.products : [];
+}
+
+/**
  * Forget a widget's cached payload.
  *
  * @since 1.0.0
@@ -343,6 +436,8 @@ export function products( view ) {
 export function forget( id ) {
 	cache.delete( id );
 	inFlight.delete( id );
+	cache.delete( 'terms:' + id );
+	inFlight.delete( 'terms:' + id );
 }
 
 /**
@@ -705,6 +800,7 @@ window.LoopKitPreview = {
 	normalize,
 	options,
 	products,
+	terms,
 	forget,
 	presets,
 	savePreset,

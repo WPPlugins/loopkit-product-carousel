@@ -1,0 +1,24 @@
+// Category and brand cards.
+// A term card reuses the product card's classes, so everything in the Style
+// tab's Card, Image and Text sections already applies. Only the two things a
+// product card has no equivalent for are styled here.
+// @since 1.1.0
+
+.loopkit-term__name {
+	margin: 0;
+}
+
+.loopkit-term__count {
+	color: var(--loopkit-muted-color, currentcolor);
+	font-size: 0.875em;
+	// The count is secondary to the name it sits under, and reads as such
+	// without needing a colour the Style tab does not offer control over.
+	opacity: 0.75;
+}
+
+// The whole card is one link, so the name inherits rather than taking the
+// theme's link colour, which the Text section already controls.
+.loopkit-term .loopkit-card__link {
+	color: inherit;
+	text-decoration: none;
+}

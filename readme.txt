@@ -4,7 +4,7 @@ Tags: woocommerce, elementor, product carousel, product slider, woocommerce slid
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,10 @@ You drop in a carousel widget, set a few options, and then... reload. Squint. Re
 Watch it work in one minute:
 
 https://youtu.be/lsB9G_2hmTQ
+
+[Read the documentation](https://modinatheme.com/loopkit/docs/)
+
+![A LoopKit product carousel on a WooCommerce storefront](https://ps.w.org/loopkit-product-carousel/assets/screenshot-1.png)
 
 LoopKit fixes that. It adds **one Elementor widget** that builds a WooCommerce product carousel **live in the canvas**. Change a control and the carousel redraws instantly — same markup, same CSS, same result your customers will see. No reload. No preview tab. No shortcode to paste.
 
@@ -36,17 +40,28 @@ LoopKit answers all four, in the free version. 👇
 **🪄 True live editing**
 Every control — style, card layout, motion, carousel behaviour — redraws the canvas with no page reload and no server request. Only a change to the product query fetches anything, and your old products stay on screen while it does.
 
+![Switching a preset in the Elementor panel while the canvas redraws instantly](https://ps.w.org/loopkit-product-carousel/assets/screenshot-2.png)
+
 **🧱 A real Card Builder**
 Eight elements: image, sale badge, stock badge, title, price, rating, short description and add to cart. Drag them into the order you want across three zones: image area, content area and a hover overlay. Hide any element per device using your own Elementor breakpoints.
 
+![The Card Builder: eight elements arranged across three zones](https://ps.w.org/loopkit-product-carousel/assets/screenshot-3.png)
+
 **🎨 Eight presets that still look like your site**
 Classic, Minimal, Overlay, Compact, Editorial, Promo, Reviewed and Showcase. A preset is an arrangement, not a skin — colours and type keep coming from Elementor's Style tab and your Global Fonts. Built a card you love? Save it as your own named preset and reuse it on every carousel on the site.
+
+**🗂️ A category carousel too**
+A second widget, Category Carousel, slides your product categories or brands instead of products. Image, name and product count, each card linking to its archive — and it shares the same layout, motion, styling and accessibility as the product carousel.
+
+![A category carousel: product categories with images, each linking to its archive](https://ps.w.org/loopkit-product-carousel/assets/screenshot-8.png)
 
 **🛒 Queries that match how you actually sell**
 Six sources — recent, featured, on sale, best selling, top rated and manual selection — plus filters for category, tag, product type, stock and catalog visibility. Variable, grouped, external and out-of-stock products all render correctly, with prices through WooCommerce so multi-currency plugins keep working.
 
 **♿ Accessibility included, not upsold**
 Labelled carousel region, slide positions announced as "3 of 12", off-screen slides made inert so focus never disappears, real buttons with `aria-current`, pagination dots as a single Tab stop with arrow-key navigation, a visible pause control whenever autoplay runs, and full `prefers-reduced-motion` support. Escape leaves the carousel — no keyboard traps.
+
+![Keyboard focus on the pagination dots, with a visible focus ring](https://ps.w.org/loopkit-product-carousel/assets/screenshot-6.png)
 
 **⚡ Light enough to forget about**
 About 4.4 KB of gzipped CSS and JavaScript on pages that use it, and **nothing at all** on pages that don't. The carousel engine is fetched only when a carousel approaches the viewport. No jQuery.
@@ -79,6 +94,13 @@ Freelancers and agencies building WooCommerce stores in Elementor who are judged
 = 📋 Requirements =
 
 WordPress 6.0+ · WooCommerce 7.0+ · Elementor (free) 3.15+ · PHP 7.4+
+
+= 📚 Documentation and support =
+
+Every control, filter and accessibility behaviour is documented, with examples:
+
+* [Documentation](https://modinatheme.com/loopkit/docs/)
+* [Support](https://modinatheme.com/support/)
 
 = 🔎 Source code and third-party libraries =
 
@@ -134,8 +156,15 @@ Yes. Each carousel is independent.
 5. Style tab navigation controls for arrows, dots and the focus ring.
 6. Keyboard use: the pagination dots are one Tab stop, with arrow keys and a visible focus ring.
 7. The LoopKit page: a quick start, what is included, the tested themes and the changelog.
+8. The Category Carousel widget: product categories or brands, each card linking to its archive.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: a Category Carousel widget for product categories and brands, with image, name and product count.
+* New: `loopkit_card_stack_for_product` filter, so a single carousel can draw different products differently.
+* New: `Query_Source` interface and the `loopkit_query_sources` filter, for registering your own product source.
+* New: `loopkit_term_taxonomies` and `loopkit_term_query_args` filters for the category carousel.
 
 = 1.0.1 =
 * Added a link to the one-minute video tour on the LoopKit page.

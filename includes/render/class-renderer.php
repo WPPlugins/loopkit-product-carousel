@@ -220,9 +220,24 @@ class Renderer {
 				continue;
 			}
 
+			/**
+			 * Filters the card element stack used for one product.
+			 *
+			 * Lets a single carousel draw different products differently — a sale
+			 * card for discounted products, a plain card for everything else —
+			 * without the caller having to render the carousel itself.
+			 *
+			 * @since 1.1.0
+			 *
+			 * @param array       $stack    Stack rows for this carousel.
+			 * @param \WC_Product $product  The product about to be rendered.
+			 * @param array       $settings Raw widget settings.
+			 */
+			$product_stack = apply_filters( 'loopkit_card_stack_for_product', $stack, $product, $settings );
+
 			// Position counts rendered cards only, so a product that renders nothing
 			// does not leave the next one believing it is second.
-			$card = $this->cards->render( $product, $stack, array( 'position' => $index + 1 ) );
+			$card = $this->cards->render( $product, $product_stack, array( 'position' => $index + 1 ) );
 
 			if ( '' === $card ) {
 				continue;
@@ -233,6 +248,46 @@ class Renderer {
 			$slides .= $this->capture_before_slide( $product, $settings );
 			$slides .= $this->render_slide( $card, $index, $total );
 			$slides .= $this->capture_after_slide( $product, $settings );
+		}
+
+		if ( '' === $slides ) {
+			return '';
+		}
+
+		return $this->render_wrapper( $slides, $config );
+	}
+
+	/**
+	 * Render a carousel around cards that are already markup.
+	 *
+	 * The carousel shell knows nothing about products: it positions slides and
+	 * draws controls. Exposing that as its own entry point is what lets the
+	 * category carousel reuse every piece of this class rather than copy it.
+	 *
+	 * Products do not come through here, because `loopkit_before_slide` and
+	 * `loopkit_after_slide` print between slides and so have to be captured
+	 * while the loop runs.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string[] $cards    Rendered card markup, in order. Empty strings are skipped.
+	 * @param array    $settings Raw widget settings.
+	 * @return string Escaped HTML, or an empty string when there is nothing to show.
+	 */
+	public function render_cards( array $cards, array $settings ) {
+		$config = $this->normalize( $settings );
+		$total  = count( $cards );
+		$slides = '';
+		$index  = 0;
+
+		foreach ( $cards as $card ) {
+			if ( ! is_string( $card ) || '' === $card ) {
+				continue;
+			}
+
+			++$index;
+
+			$slides .= $this->render_slide( $card, $index, $total );
 		}
 
 		if ( '' === $slides ) {
@@ -814,6 +869,31 @@ class Renderer {
 	 * @return string Underscore template.
 	 */
 	public function get_template() {
+		return $this->build_template(
+			'( window.LoopKitPreview && window.LoopKitPreview.products ) ? window.LoopKitPreview.products( view ) : []',
+			'product',
+			esc_html__( 'No products match this query yet.', 'loopkit-product-carousel' ),
+			$this->cards->get_template( $this->presets->get_stack_map() )
+		);
+	}
+
+	/**
+	 * Build a canvas template around a card template.
+	 *
+	 * The carousel shell is identical whatever the slides hold, so the product
+	 * carousel and the category carousel share this and differ only in the four
+	 * arguments below. Keeping one copy is what stops the two previews drifting
+	 * apart from each other, or from the server-rendered markup.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $collection_js JavaScript expression returning the items to draw, including its own fallback.
+	 * @param string $item_var      Variable name each item is bound to inside the loop.
+	 * @param string $empty_text    Shown when the collection is empty.
+	 * @param string $card_template Underscore template for one card.
+	 * @return string
+	 */
+	public function build_template( $collection_js, $item_var, $empty_text, $card_template ) {
 		// The placeholders are substituted in JavaScript, so the translated string
 		// is passed through whole. Running it through sprintf() here would cast
 		// the placeholders to integers and bake "0 of 0" into the template.
@@ -825,14 +905,13 @@ class Renderer {
 		$template  = '<# var loopkitConfig = ( window.LoopKitPreview && window.LoopKitPreview.normalize )';
 		$template .= ' ? window.LoopKitPreview.normalize( settings )';
 		$template .= ' : ' . wp_json_encode( $this->normalize( array() ) ) . ';';
-		$template .= ' var loopkitProducts = ( window.LoopKitPreview && window.LoopKitPreview.products )';
-		$template .= ' ? window.LoopKitPreview.products( view ) : [];';
+		$template .= ' var loopkitItems = ' . $collection_js . ';';
 		$template .= ' var loopkitOptions = ( window.LoopKitPreview && window.LoopKitPreview.options )';
 		$template .= ' ? window.LoopKitPreview.options( loopkitConfig ) : {}; #>';
 
-		$template .= '<# if ( ! loopkitProducts.length ) { #>';
+		$template .= '<# if ( ! loopkitItems.length ) { #>';
 		$template .= '<div class="loopkit-carousel__placeholder">';
-		$template .= esc_html__( 'No products match this query yet.', 'loopkit-product-carousel' );
+		$template .= $empty_text;
 		$template .= '</div>';
 		$template .= '<# } else { #>';
 
@@ -859,13 +938,13 @@ class Renderer {
 
 		$template .= '<div class="loopkit-carousel__viewport swiper">';
 		$template .= '<div class="loopkit-carousel__track swiper-wrapper" aria-live="{{ loopkitConfig.autoplay ? \'off\' : \'polite\' }}">';
-		$template .= '<# _.each( loopkitProducts, function( product, loopkitIndex ) { #>';
+		$template .= '<# _.each( loopkitItems, function( ' . $item_var . ', loopkitIndex ) { #>';
 		$template .= '<div class="loopkit-carousel__slide swiper-slide"';
 		$template .= ' role="group"';
 		$template .= ' aria-roledescription="' . esc_attr__( 'slide', 'loopkit-product-carousel' ) . '"';
-		$template .= ' aria-label="{{ ' . $slide_label . '.replace( "%1$d", loopkitIndex + 1 ).replace( "%2$d", loopkitProducts.length ) }}"';
+		$template .= ' aria-label="{{ ' . $slide_label . '.replace( "%1$d", loopkitIndex + 1 ).replace( "%2$d", loopkitItems.length ) }}"';
 		$template .= ' style="--loopkit-index:{{ loopkitIndex }}">';
-		$template .= $this->cards->get_template( $this->presets->get_stack_map() );
+		$template .= $card_template;
 		$template .= '</div>';
 		$template .= '<# } ); #>';
 		$template .= '</div>';

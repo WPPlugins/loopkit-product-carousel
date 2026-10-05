@@ -11,6 +11,7 @@ namespace LoopKit;
 use Elementor\Elements_Manager;
 use Elementor\Widgets_Manager;
 use LoopKit\Widgets\Product_Carousel_Widget;
+use LoopKit\Widgets\Term_Carousel_Widget;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -109,6 +110,12 @@ class Elementor {
 		 *
 		 * @param string[] $classes Fully qualified widget class names.
 		 */
-		return (array) apply_filters( 'loopkit_widget_classes', array( Product_Carousel_Widget::class ) );
+		return (array) apply_filters(
+			'loopkit_widget_classes',
+			array(
+				Product_Carousel_Widget::class,
+				Term_Carousel_Widget::class,
+			)
+		);
 	}
 }

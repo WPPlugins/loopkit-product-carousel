@@ -4,7 +4,7 @@ Tags: woocommerce, elementor, product carousel, product slider, woocommerce slid
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,9 +45,14 @@ Every control — style, card layout, motion, carousel behaviour — redraws the
 ![Switching a preset in the Elementor panel while the canvas redraws instantly](https://ps.w.org/loopkit-product-carousel/assets/screenshot-2.png)
 
 **🧱 A real Card Builder**
-Ten elements: image, sale badge, stock badge, title, brand, SKU, price, rating, short description and add to cart. Drag them into the order you want across three zones: image area, content area and a hover overlay. Hide any element per device using your own Elementor breakpoints.
+Twelve elements: image, sale badge, sale countdown, stock badge, stock bar, title, brand, SKU, price, rating, short description and add to cart. Drag them into the order you want across three zones: image area, content area and a hover overlay. Hide any element per device using your own Elementor breakpoints.
 
 ![The Card Builder: ten elements arranged across three zones](https://ps.w.org/loopkit-product-carousel/assets/screenshot-3.png)
+
+**⏳ Urgency that is honest**
+A **stock bar** fills as units sell, with the count beside it, and can stay hidden until stock runs low. A **sale countdown** ticks down to the end of a scheduled sale. Both were planned for Pro and ship free. The countdown is rendered as a date by the server and upgraded to a ticker in the browser, so a cached page is never caught showing a sale that has already finished — and screen readers hear the end date once instead of a new value every second.
+
+![The stock bar and the sale countdown on product cards](https://ps.w.org/loopkit-product-carousel/assets/screenshot-10.png)
 
 **🎨 Eight presets that still look like your site**
 Classic, Minimal, Overlay, Compact, Editorial, Promo, Reviewed and Showcase. A preset is an arrangement, not a skin — colours and type keep coming from Elementor's Style tab and your Global Fonts. Built a card you love? Save it as your own named preset and reuse it on every carousel on the site.
@@ -66,7 +71,7 @@ Labelled carousel region, slide positions announced as "3 of 12", off-screen sli
 ![Keyboard focus on the pagination dots, with a visible focus ring](https://ps.w.org/loopkit-product-carousel/assets/screenshot-6.png)
 
 **⚡ Light enough to forget about**
-About 4.4 KB of gzipped CSS and JavaScript on pages that use it, and **nothing at all** on pages that don't. The carousel engine is fetched only when a carousel approaches the viewport. No jQuery.
+About 4.6 KB of gzipped CSS and JavaScript on pages that use it, and **nothing at all** on pages that don't. The carousel engine is fetched only when a carousel approaches the viewport. No jQuery.
 
 **🎬 Motion with taste**
 Six hover effects (zoom, lift, tilt, overlay fade, slide-up, border draw), six easing curves plus your own cubic-bezier, a staggered entrance as the carousel scrolls into view, and drag with adjustable edge resistance. Transform and opacity only, so it stays smooth on a mid-range phone.
@@ -165,8 +170,15 @@ Yes. Each carousel is independent.
 7. The LoopKit page: a quick start, what is included, the tested themes and the changelog.
 8. The Category Carousel widget: product categories or brands, each card linking to its archive.
 9. Brand and SKU on the card, new in 1.2.0.
+10. The stock bar and the sale countdown, new in 1.3.0: how much stock has gone, and how long a scheduled sale has left.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: a Stock bar element, showing how much of a product's stock has gone, with an optional threshold so it appears only once stock runs low.
+* New: a Sale countdown element for scheduled sales, ticking down to the end of the sale. The digits are hidden from screen readers, which read the end date once instead of a value every second.
+* Both elements were planned for Pro and ship free. Existing carousels are unchanged: new elements are offered in the Card Builder and placed by nobody.
+* Fixed: the LoopKit page claimed the Card Builder had eight elements. It has had ten since 1.2.0, and twelve now.
 
 = 1.2.0 =
 * New: a Brand element, reading WooCommerce's product brands, with a filter for third-party brand taxonomies.
@@ -194,6 +206,9 @@ Yes. Each carousel is independent.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds Stock bar and Sale countdown card elements, both of which were planned for Pro. Existing carousels are unchanged.
 
 = 1.2.0 =
 Adds Brand and SKU card elements, and restores live editing in the Elementor canvas, which 1.1.0 broke. Carousels on published pages were never affected.

@@ -14,6 +14,7 @@
 import '../scss/frontend.scss';
 
 const ROOT_SELECTOR = '[data-loopkit-carousel]';
+const COUNTDOWN_SELECTOR = '[data-loopkit-countdown]';
 const ROOT_MARGIN = '200px';
 
 /** @type {Map<string, Function>} Registered carousel factories, keyed by name. */
@@ -139,6 +140,35 @@ export function boot( scope = document ) {
 			init( root );
 		}
 	} );
+
+	bootCountdowns( scope );
+}
+
+/**
+ * Start any sale countdowns in a scope, fetching the ticker the first time one
+ * is found.
+ *
+ * Checked before importing rather than after, so a store with no scheduled sale
+ * never requests the chunk at all. Countdowns are not deferred behind the
+ * IntersectionObserver the carousels use: an out-of-date time is wrong whether
+ * or not it is on screen, and the ticker costs one interval for the page.
+ *
+ * @since 1.3.0
+ *
+ * @param {Document|Element} scope Element or document to search.
+ */
+function bootCountdowns( scope ) {
+	if ( ! scope.querySelector( COUNTDOWN_SELECTOR ) ) {
+		return;
+	}
+
+	import( /* webpackChunkName: "loopkit-countdown" */ './countdown' )
+		.then( ( { default: start } ) => start( scope ) )
+		.catch( () => {
+			// The chunk could not be fetched. Every countdown keeps the end
+			// date the server rendered, which is still true — it simply does
+			// not tick.
+		} );
 }
 
 /**

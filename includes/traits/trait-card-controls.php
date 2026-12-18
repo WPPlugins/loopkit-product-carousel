@@ -282,6 +282,30 @@ trait Card_Controls {
 		);
 
 		$repeater->add_control(
+			'stock_bar_threshold',
+			array(
+				'label'       => esc_html__( 'Show only below', 'loopkit-product-carousel' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0,
+				'min'         => 0,
+				'max'         => 999,
+				'condition'   => array( 'element' => 'stock_bar' ),
+				'description' => esc_html__( 'Units remaining. Zero shows the bar whenever the product manages stock.', 'loopkit-product-carousel' ),
+			)
+		);
+
+		$repeater->add_control(
+			'show_stock_bar_text',
+			array(
+				'label'       => esc_html__( 'Show the units left', 'loopkit-product-carousel' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'condition'   => array( 'element' => 'stock_bar' ),
+				'description' => esc_html__( 'Turn this off for the bar on its own.', 'loopkit-product-carousel' ),
+			)
+		);
+
+		$repeater->add_control(
 			'show_sku_label',
 			array(
 				'label'       => esc_html__( 'Show the SKU label', 'loopkit-product-carousel' ),

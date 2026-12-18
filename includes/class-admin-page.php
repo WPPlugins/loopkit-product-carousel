@@ -371,7 +371,7 @@ class Admin_Page {
 				'pro'     => true,
 			),
 			array(
-				'feature' => __( 'Card Builder with eight elements and three zones', 'loopkit-product-carousel' ),
+				'feature' => __( 'Card Builder with twelve elements and three zones', 'loopkit-product-carousel' ),
 				'free'    => true,
 				'pro'     => true,
 			),

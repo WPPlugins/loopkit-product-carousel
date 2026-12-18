@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.2.0\n"
+"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/loopkit-product-carousel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T19:28:59+00:00\n"
+"POT-Creation-Date: 2026-12-18T09:30:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: loopkit-product-carousel\n"
@@ -39,28 +39,28 @@ msgstr ""
 msgid "https://modinatheme.com/"
 msgstr ""
 
-#: includes/card/class-card-schema.php:158
+#: includes/card/class-card-schema.php:162
 msgid "Image area"
 msgstr ""
 
-#: includes/card/class-card-schema.php:159
+#: includes/card/class-card-schema.php:163
 msgid "Content area"
 msgstr ""
 
-#: includes/card/class-card-schema.php:160
+#: includes/card/class-card-schema.php:164
 #: includes/traits/trait-style-controls.php:151
 msgid "Hover overlay"
 msgstr ""
 
-#: includes/card/class-card-schema.php:224
+#: includes/card/class-card-schema.php:228
 msgid "Desktop"
 msgstr ""
 
-#: includes/card/class-card-schema.php:225
+#: includes/card/class-card-schema.php:229
 msgid "Tablet"
 msgstr ""
 
-#: includes/card/class-card-schema.php:226
+#: includes/card/class-card-schema.php:230
 msgid "Mobile"
 msgstr ""
 
@@ -115,6 +115,40 @@ msgstr ""
 msgid "-%d%%"
 msgstr ""
 
+#: includes/card/elements/class-sale-countdown.php:60
+msgid "Sale countdown"
+msgstr ""
+
+#. translators: %s: the date a sale ends, in the site's date format.
+#: includes/card/elements/class-sale-countdown.php:112
+#, php-format
+msgid "Sale ends %s"
+msgstr ""
+
+#: includes/card/elements/class-sale-countdown.php:130
+msgctxt "days remaining, in a countdown"
+msgid "d"
+msgstr ""
+
+#: includes/card/elements/class-sale-countdown.php:131
+msgctxt "hours remaining, in a countdown"
+msgid "h"
+msgstr ""
+
+#: includes/card/elements/class-sale-countdown.php:132
+msgctxt "minutes remaining, in a countdown"
+msgid "m"
+msgstr ""
+
+#: includes/card/elements/class-sale-countdown.php:133
+msgctxt "seconds remaining, in a countdown"
+msgid "s"
+msgstr ""
+
+#: includes/card/elements/class-sale-countdown.php:138
+msgid "Sale ended"
+msgstr ""
+
 #: includes/card/elements/class-short-description.php:60
 #: includes/traits/trait-style-controls.php:759
 msgid "Short description"
@@ -150,6 +184,20 @@ msgstr[1] ""
 #: includes/card/elements/class-stock-badge.php:179
 msgid "In stock"
 msgstr ""
+
+#: includes/card/elements/class-stock-bar.php:53
+msgid "Stock bar"
+msgstr ""
+
+#. translators: %s: number of units still available.
+#: includes/card/elements/class-stock-bar.php:121
+#: includes/card/elements/class-stock-bar.php:170
+#: includes/card/elements/class-stock-bar.php:172
+#, php-format
+msgid "%s left"
+msgid_plural "%s left"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/card/elements/class-title.php:61
 #: includes/query/class-product-query.php:505
@@ -255,7 +303,7 @@ msgid "Live editing in the Elementor canvas"
 msgstr ""
 
 #: includes/class-admin-page.php:374
-msgid "Card Builder with eight elements and three zones"
+msgid "Card Builder with twelve elements and three zones"
 msgstr ""
 
 #: includes/class-admin-page.php:379
@@ -848,14 +896,30 @@ msgid "Zero shows every brand the product has."
 msgstr ""
 
 #: includes/traits/trait-card-controls.php:287
+msgid "Show only below"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:293
+msgid "Units remaining. Zero shows the bar whenever the product manages stock."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:300
+msgid "Show the units left"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:304
+msgid "Turn this off for the bar on its own."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:311
 msgid "Show the SKU label"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:291
+#: includes/traits/trait-card-controls.php:315
 msgid "Turn this off to show the code on its own."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:298
+#: includes/traits/trait-card-controls.php:322
 msgid "Show with no reviews"
 msgstr ""
 

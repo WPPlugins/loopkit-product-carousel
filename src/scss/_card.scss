@@ -197,3 +197,53 @@
 	line-height: 1.4;
 	opacity: 0.75;
 }
+
+// Stock bar: a track that fills as units sell. The percentage arrives as
+// --loopkit-stock-percent on the element, because it is per-product data and
+// the alternative is a per-instance <style> block.
+// Both colours fall back to currentcolor at different opacities, so the bar
+// inherits whatever the Style tab sets for the card rather than introducing a
+// colour of its own.
+.loopkit-card__stock-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	font-size: 0.8125em;
+	line-height: 1.4;
+}
+
+.loopkit-card__stock-bar-track {
+	position: relative;
+	flex: 1 1 auto;
+	height: var(--loopkit-stock-bar-height, 4px);
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--loopkit-stock-bar-track-color, rgb(0 0 0 / 12%));
+}
+
+.loopkit-card__stock-bar-fill {
+	display: block;
+	width: var(--loopkit-stock-percent, 0%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--loopkit-stock-bar-color, currentcolor);
+}
+
+.loopkit-card__stock-bar-text {
+	flex: 0 0 auto;
+	opacity: 0.75;
+	font-variant-numeric: tabular-nums;
+}
+
+// Sale countdown. Tabular figures stop the line reflowing every second as the
+// digits change width, which is the whole reason the seconds are padded.
+.loopkit-card__countdown {
+	font-size: 0.8125em;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+.loopkit-card__countdown[data-loopkit-countdown-finished] {
+	opacity: 0.6;
+}

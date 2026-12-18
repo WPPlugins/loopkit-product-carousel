@@ -14,9 +14,11 @@ use LoopKit\Card\Elements\Image;
 use LoopKit\Card\Elements\Price;
 use LoopKit\Card\Elements\Rating;
 use LoopKit\Card\Elements\Sale_Badge;
+use LoopKit\Card\Elements\Sale_Countdown;
 use LoopKit\Card\Elements\Short_Description;
 use LoopKit\Card\Elements\Sku;
 use LoopKit\Card\Elements\Stock_Badge;
+use LoopKit\Card\Elements\Stock_Bar;
 use LoopKit\Card\Elements\Title;
 
 defined( 'ABSPATH' ) || exit;
@@ -98,7 +100,9 @@ class Card_Schema {
 		$elements = array(
 			'image'             => Image::class,
 			'sale_badge'        => Sale_Badge::class,
+			'sale_countdown'    => Sale_Countdown::class,
 			'stock_badge'       => Stock_Badge::class,
+			'stock_bar'         => Stock_Bar::class,
 			'title'             => Title::class,
 			'brand'             => Brand::class,
 			'sku'               => Sku::class,

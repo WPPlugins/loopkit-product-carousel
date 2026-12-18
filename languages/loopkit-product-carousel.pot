@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.1.0\n"
+"Project-Id-Version: LoopKit – Product Carousel, Slider & Card Builder for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/loopkit-product-carousel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-04T13:19:35+00:00\n"
+"POT-Creation-Date: 2026-12-15T19:28:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: loopkit-product-carousel\n"
@@ -39,28 +39,28 @@ msgstr ""
 msgid "https://modinatheme.com/"
 msgstr ""
 
-#: includes/card/class-card-schema.php:154
+#: includes/card/class-card-schema.php:158
 msgid "Image area"
 msgstr ""
 
-#: includes/card/class-card-schema.php:155
+#: includes/card/class-card-schema.php:159
 msgid "Content area"
 msgstr ""
 
-#: includes/card/class-card-schema.php:156
+#: includes/card/class-card-schema.php:160
 #: includes/traits/trait-style-controls.php:151
 msgid "Hover overlay"
 msgstr ""
 
-#: includes/card/class-card-schema.php:220
+#: includes/card/class-card-schema.php:224
 msgid "Desktop"
 msgstr ""
 
-#: includes/card/class-card-schema.php:221
+#: includes/card/class-card-schema.php:225
 msgid "Tablet"
 msgstr ""
 
-#: includes/card/class-card-schema.php:222
+#: includes/card/class-card-schema.php:226
 msgid "Mobile"
 msgstr ""
 
@@ -72,6 +72,10 @@ msgstr ""
 #: includes/card/elements/class-add-to-cart.php:157
 #, php-format
 msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/card/elements/class-brand.php:60
+msgid "Brand"
 msgstr ""
 
 #: includes/card/elements/class-image.php:47
@@ -101,7 +105,7 @@ msgstr ""
 
 #: includes/card/elements/class-sale-badge.php:100
 #: includes/card/elements/class-sale-badge.php:194
-#: includes/traits/trait-card-controls.php:249
+#: includes/traits/trait-card-controls.php:252
 msgid "Sale"
 msgstr ""
 
@@ -114,6 +118,17 @@ msgstr ""
 #: includes/card/elements/class-short-description.php:60
 #: includes/traits/trait-style-controls.php:759
 msgid "Short description"
+msgstr ""
+
+#: includes/card/elements/class-sku.php:46
+msgid "SKU"
+msgstr ""
+
+#. translators: %s: the product's SKU code.
+#: includes/card/elements/class-sku.php:78
+#: includes/card/elements/class-sku.php:100
+#, php-format
+msgid "SKU: %s"
 msgstr ""
 
 #: includes/card/elements/class-stock-badge.php:45
@@ -630,46 +645,46 @@ msgid "The card element stack to save."
 msgstr ""
 
 #: includes/render/class-renderer.php:326
-#: includes/render/class-renderer.php:927
+#: includes/render/class-renderer.php:932
 msgid "carousel"
 msgstr ""
 
 #. translators: 1: slide position, 2: total number of slides.
 #: includes/render/class-renderer.php:356
-#: includes/render/class-renderer.php:902
+#: includes/render/class-renderer.php:907
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
 #: includes/render/class-renderer.php:363
-#: includes/render/class-renderer.php:944
+#: includes/render/class-renderer.php:949
 msgid "slide"
 msgstr ""
 
 #: includes/render/class-renderer.php:471
-#: includes/render/class-renderer.php:932
+#: includes/render/class-renderer.php:937
 msgid "Start automatic slide rotation"
 msgstr ""
 
 #: includes/render/class-renderer.php:472
 #: includes/render/class-renderer.php:473
-#: includes/render/class-renderer.php:933
-#: includes/render/class-renderer.php:934
+#: includes/render/class-renderer.php:938
+#: includes/render/class-renderer.php:939
 msgid "Stop automatic slide rotation"
 msgstr ""
 
 #: includes/render/class-renderer.php:492
-#: includes/render/class-renderer.php:957
+#: includes/render/class-renderer.php:962
 msgid "Previous products"
 msgstr ""
 
 #: includes/render/class-renderer.php:493
-#: includes/render/class-renderer.php:958
+#: includes/render/class-renderer.php:963
 msgid "Next products"
 msgstr ""
 
 #: includes/render/class-renderer.php:531
-#: includes/render/class-renderer.php:978
+#: includes/render/class-renderer.php:983
 msgid "Choose which products to display"
 msgstr ""
 
@@ -728,103 +743,119 @@ msgstr ""
 msgid "Elements"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:88
+#: includes/traits/trait-card-controls.php:91
 msgid "Drag to reorder. Each element can sit in the image area, the content area, or the hover overlay."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:95
+#: includes/traits/trait-card-controls.php:98
 msgid "Save this card as a preset"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:97
+#: includes/traits/trait-card-controls.php:100
 msgid "Preset name"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:108
+#: includes/traits/trait-card-controls.php:111
 msgid "Save preset"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:111
+#: includes/traits/trait-card-controls.php:114
 msgid "Saved presets are shared by every carousel on this site. Saving under an existing name replaces that preset."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:119
+#: includes/traits/trait-card-controls.php:122
 msgid "Delete this saved preset"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:122
+#: includes/traits/trait-card-controls.php:125
 msgid "Only presets you saved can be deleted. Carousels using a deleted preset switch to Classic."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:143
+#: includes/traits/trait-card-controls.php:146
 msgid "Element"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:153
+#: includes/traits/trait-card-controls.php:156
 msgid "Zone"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:163
+#: includes/traits/trait-card-controls.php:166
 #: includes/traits/trait-term-query-controls.php:50
 msgid "Show"
 msgstr ""
 
 #. translators: %s: device name, such as Mobile.
-#: includes/traits/trait-card-controls.php:175
+#: includes/traits/trait-card-controls.php:178
 #, php-format
 msgid "Hide on %s"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:188
+#: includes/traits/trait-card-controls.php:191
 #: includes/traits/trait-term-query-controls.php:182
 msgid "Image size"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:199
+#: includes/traits/trait-card-controls.php:202
 msgid "Flip to gallery image on hover"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:203
+#: includes/traits/trait-card-controls.php:206
 msgid "Only products with a gallery image will flip."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:210
+#: includes/traits/trait-card-controls.php:213
 msgid "HTML tag"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:221
+#: includes/traits/trait-card-controls.php:224
 msgid "Word limit"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:226
+#: includes/traits/trait-card-controls.php:229
 msgid "Zero shows the full text."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:233
+#: includes/traits/trait-card-controls.php:236
 msgid "Badge shows"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:237
+#: includes/traits/trait-card-controls.php:240
 msgid "A word"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:238
+#: includes/traits/trait-card-controls.php:241
 msgid "The discount"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:247
+#: includes/traits/trait-card-controls.php:250
 msgid "Badge text"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:260
+#: includes/traits/trait-card-controls.php:263
 msgid "Show when in stock"
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:264
+#: includes/traits/trait-card-controls.php:267
 msgid "Turn this off to badge only low and out of stock products."
 msgstr ""
 
-#: includes/traits/trait-card-controls.php:271
+#: includes/traits/trait-card-controls.php:274
+msgid "Most brands to show"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:280
+msgid "Zero shows every brand the product has."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:287
+msgid "Show the SKU label"
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:291
+msgid "Turn this off to show the code on its own."
+msgstr ""
+
+#: includes/traits/trait-card-controls.php:298
 msgid "Show with no reviews"
 msgstr ""
 

@@ -83,7 +83,10 @@ trait Card_Controls {
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $this->loopkit_get_card_repeater( $schema )->get_controls(),
 				'default'     => $this->loopkit_get_card_defaults( $schema ),
-				'title_field' => '{{{ element.replace( /_/g, " " ).replace( /^./, function( c ) { return c.toUpperCase(); } ) }}}',
+				// Row titles come from the elements' own labels, so acronyms read as
+				// acronyms and a translated panel shows translated rows. Deriving
+				// them from the machine name gave "Sku".
+				'title_field' => '{{{ ' . wp_json_encode( (object) $schema->get_element_options() ) . '[ element ] || element }}}',
 				'condition'   => array( Card_Renderer::LAYOUT_CONTROL => Card_Renderer::LAYOUT_CUSTOM ),
 				'description' => esc_html__( 'Drag to reorder. Each element can sit in the image area, the content area, or the hover overlay.', 'loopkit-product-carousel' ),
 			)
@@ -262,6 +265,30 @@ trait Card_Controls {
 				'default'     => 'yes',
 				'condition'   => array( 'element' => 'stock_badge' ),
 				'description' => esc_html__( 'Turn this off to badge only low and out of stock products.', 'loopkit-product-carousel' ),
+			)
+		);
+
+		$repeater->add_control(
+			'brand_limit',
+			array(
+				'label'       => esc_html__( 'Most brands to show', 'loopkit-product-carousel' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0,
+				'min'         => 0,
+				'max'         => 10,
+				'condition'   => array( 'element' => 'brand' ),
+				'description' => esc_html__( 'Zero shows every brand the product has.', 'loopkit-product-carousel' ),
+			)
+		);
+
+		$repeater->add_control(
+			'show_sku_label',
+			array(
+				'label'       => esc_html__( 'Show the SKU label', 'loopkit-product-carousel' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'condition'   => array( 'element' => 'sku' ),
+				'description' => esc_html__( 'Turn this off to show the code on its own.', 'loopkit-product-carousel' ),
 			)
 		);
 

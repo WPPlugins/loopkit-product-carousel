@@ -9,11 +9,13 @@
 namespace LoopKit\Card;
 
 use LoopKit\Card\Elements\Add_To_Cart;
+use LoopKit\Card\Elements\Brand;
 use LoopKit\Card\Elements\Image;
 use LoopKit\Card\Elements\Price;
 use LoopKit\Card\Elements\Rating;
 use LoopKit\Card\Elements\Sale_Badge;
 use LoopKit\Card\Elements\Short_Description;
+use LoopKit\Card\Elements\Sku;
 use LoopKit\Card\Elements\Stock_Badge;
 use LoopKit\Card\Elements\Title;
 
@@ -98,6 +100,8 @@ class Card_Schema {
 			'sale_badge'        => Sale_Badge::class,
 			'stock_badge'       => Stock_Badge::class,
 			'title'             => Title::class,
+			'brand'             => Brand::class,
+			'sku'               => Sku::class,
 			'price'             => Price::class,
 			'rating'            => Rating::class,
 			'short_description' => Short_Description::class,

@@ -3,7 +3,7 @@
  * Plugin Name:       LoopKit – Product Carousel, Slider & Card Builder for WooCommerce
  * Plugin URI:        https://modinatheme.com/loopkit/
  * Description:       An Elementor-native WooCommerce product carousel. Build it where you build the page, with live editing and WCAG AA accessibility included.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ModinaTheme
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 1.0.0
  */
-define( 'LOOPKIT_VERSION', '1.1.0' );
+define( 'LOOPKIT_VERSION', '1.2.0' );
 
 /**
  * Absolute path to this file. Used for HPOS declaration and plugin metadata.

@@ -187,3 +187,13 @@
 	color: var(--loopkit-rating-color, currentcolor);
 	content: "\2605\2605\2605\2605\2605";
 }
+
+// Brand and SKU: product detail that supports the title without competing with
+// it. Both inherit the card's text colour, which the Style tab already
+// controls, and sit a step down in size.
+.loopkit-card__brand,
+.loopkit-card__sku {
+	font-size: 0.875em;
+	line-height: 1.4;
+	opacity: 0.75;
+}

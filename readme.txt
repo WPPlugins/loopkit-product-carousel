@@ -2,9 +2,9 @@
 Contributors: modinatheme
 Tags: woocommerce, elementor, product carousel, product slider, woocommerce slider
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,8 @@ You drop in a carousel widget, set a few options, and then... reload. Squint. Re
 Watch it work in one minute:
 
 https://youtu.be/lsB9G_2hmTQ
+
+**[Try the live demo](https://modinatheme.com/loopkit/demo/)** — every preset running on a real WooCommerce catalogue, keyboard support and all. Nothing on that page is a screenshot.
 
 [Read the documentation](https://modinatheme.com/loopkit/docs/)
 
@@ -43,9 +45,9 @@ Every control — style, card layout, motion, carousel behaviour — redraws the
 ![Switching a preset in the Elementor panel while the canvas redraws instantly](https://ps.w.org/loopkit-product-carousel/assets/screenshot-2.png)
 
 **🧱 A real Card Builder**
-Eight elements: image, sale badge, stock badge, title, price, rating, short description and add to cart. Drag them into the order you want across three zones: image area, content area and a hover overlay. Hide any element per device using your own Elementor breakpoints.
+Ten elements: image, sale badge, stock badge, title, brand, SKU, price, rating, short description and add to cart. Drag them into the order you want across three zones: image area, content area and a hover overlay. Hide any element per device using your own Elementor breakpoints.
 
-![The Card Builder: eight elements arranged across three zones](https://ps.w.org/loopkit-product-carousel/assets/screenshot-3.png)
+![The Card Builder: ten elements arranged across three zones](https://ps.w.org/loopkit-product-carousel/assets/screenshot-3.png)
 
 **🎨 Eight presets that still look like your site**
 Classic, Minimal, Overlay, Compact, Editorial, Promo, Reviewed and Showcase. A preset is an arrangement, not a skin — colours and type keep coming from Elementor's Style tab and your Global Fonts. Built a card you love? Save it as your own named preset and reuse it on every carousel on the site.
@@ -99,6 +101,7 @@ WordPress 6.0+ · WooCommerce 7.0+ · Elementor (free) 3.15+ · PHP 7.4+
 
 Every control, filter and accessibility behaviour is documented, with examples:
 
+* [Live demo](https://modinatheme.com/loopkit/demo/)
 * [Documentation](https://modinatheme.com/loopkit/docs/)
 * [Support](https://modinatheme.com/support/)
 
@@ -118,6 +121,10 @@ LoopKit bundles one third-party library:
 4. Edit any page with Elementor and search the panel for "Product Carousel".
 
 == Frequently Asked Questions ==
+
+= Can I try it before installing? =
+
+Yes. The [live demo](https://modinatheme.com/loopkit/demo/) runs all eight presets, the Card Builder and the Category Carousel on a real WooCommerce catalogue. Tab into any carousel and try to break the keyboard support.
 
 = Do I need Elementor Pro? =
 
@@ -157,8 +164,14 @@ Yes. Each carousel is independent.
 6. Keyboard use: the pagination dots are one Tab stop, with arrow keys and a visible focus ring.
 7. The LoopKit page: a quick start, what is included, the tested themes and the changelog.
 8. The Category Carousel widget: product categories or brands, each card linking to its archive.
+9. Brand and SKU on the card, new in 1.2.0.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: a Brand element, reading WooCommerce's product brands, with a filter for third-party brand taxonomies.
+* New: an SKU element, with an optional label.
+* Fixed: changing a control stopped redrawing the product carousel in the Elementor canvas. A variable name introduced in 1.1.0 collided with one in the card template, which broke the preview script. Carousels on published pages were never affected.
 
 = 1.1.0 =
 * New: a Category Carousel widget for product categories and brands, with image, name and product count.
@@ -181,6 +194,12 @@ Yes. Each carousel is independent.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds Brand and SKU card elements, and restores live editing in the Elementor canvas, which 1.1.0 broke. Carousels on published pages were never affected.
+
+= 1.1.0 =
+Adds a Category Carousel widget, plus filters for custom product sources and brand taxonomies.
 
 = 1.0.0 =
 Initial release.

@@ -887,6 +887,11 @@ class Renderer {
 	 *
 	 * @since 1.1.0
 	 *
+	 * The shell's own variables are named `loopkitSlides...`, never `loopkitItems`:
+	 * underscore compiles this template and the card template into a single
+	 * function, so a name used in both would shadow the other and silently stop
+	 * the canvas redrawing. {@see Test_LoopKit_Renderer::test_shell_and_card_templates_share_no_variables()}
+	 *
 	 * @param string $collection_js JavaScript expression returning the items to draw, including its own fallback.
 	 * @param string $item_var      Variable name each item is bound to inside the loop.
 	 * @param string $empty_text    Shown when the collection is empty.
@@ -905,11 +910,11 @@ class Renderer {
 		$template  = '<# var loopkitConfig = ( window.LoopKitPreview && window.LoopKitPreview.normalize )';
 		$template .= ' ? window.LoopKitPreview.normalize( settings )';
 		$template .= ' : ' . wp_json_encode( $this->normalize( array() ) ) . ';';
-		$template .= ' var loopkitItems = ' . $collection_js . ';';
+		$template .= ' var loopkitSlides = ' . $collection_js . ';';
 		$template .= ' var loopkitOptions = ( window.LoopKitPreview && window.LoopKitPreview.options )';
 		$template .= ' ? window.LoopKitPreview.options( loopkitConfig ) : {}; #>';
 
-		$template .= '<# if ( ! loopkitItems.length ) { #>';
+		$template .= '<# if ( ! loopkitSlides.length ) { #>';
 		$template .= '<div class="loopkit-carousel__placeholder">';
 		$template .= $empty_text;
 		$template .= '</div>';
@@ -938,11 +943,11 @@ class Renderer {
 
 		$template .= '<div class="loopkit-carousel__viewport swiper">';
 		$template .= '<div class="loopkit-carousel__track swiper-wrapper" aria-live="{{ loopkitConfig.autoplay ? \'off\' : \'polite\' }}">';
-		$template .= '<# _.each( loopkitItems, function( ' . $item_var . ', loopkitIndex ) { #>';
+		$template .= '<# _.each( loopkitSlides, function( ' . $item_var . ', loopkitIndex ) { #>';
 		$template .= '<div class="loopkit-carousel__slide swiper-slide"';
 		$template .= ' role="group"';
 		$template .= ' aria-roledescription="' . esc_attr__( 'slide', 'loopkit-product-carousel' ) . '"';
-		$template .= ' aria-label="{{ ' . $slide_label . '.replace( "%1$d", loopkitIndex + 1 ).replace( "%2$d", loopkitItems.length ) }}"';
+		$template .= ' aria-label="{{ ' . $slide_label . '.replace( "%1$d", loopkitIndex + 1 ).replace( "%2$d", loopkitSlides.length ) }}"';
 		$template .= ' style="--loopkit-index:{{ loopkitIndex }}">';
 		$template .= $card_template;
 		$template .= '</div>';

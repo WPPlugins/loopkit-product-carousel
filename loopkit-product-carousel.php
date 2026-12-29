@@ -3,7 +3,7 @@
  * Plugin Name:       LoopKit – Product Carousel, Slider & Card Builder for WooCommerce
  * Plugin URI:        https://modinatheme.com/loopkit/
  * Description:       An Elementor-native WooCommerce product carousel. Build it where you build the page, with live editing and WCAG AA accessibility included.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ModinaTheme
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 1.0.0
  */
-define( 'LOOPKIT_VERSION', '1.3.0' );
+define( 'LOOPKIT_VERSION', '1.4.0' );
 
 /**
  * Absolute path to this file. Used for HPOS declaration and plugin metadata.
@@ -59,6 +59,17 @@ define( 'LOOPKIT_URL', plugin_dir_url( __FILE__ ) );
  * @since 1.0.0
  */
 define( 'LOOPKIT_BASENAME', plugin_basename( __FILE__ ) );
+
+/**
+ * Licensing.
+ *
+ * Loaded here, before the platform requirement check below, so that a site
+ * whose WooCommerce or Elementor has been deactivated can still see and manage
+ * its licence rather than losing the account screen along with the carousel.
+ *
+ * @since 1.4.0
+ */
+require_once LOOPKIT_PATH . 'loopkit-fs.php';
 
 /**
  * Minimum supported PHP version.
@@ -178,5 +189,23 @@ if ( loopkit_get_unmet_platform_requirements() ) {
 require_once LOOPKIT_PATH . 'includes/class-autoloader.php';
 
 LoopKit\Autoloader::register();
+
+/*
+ * Premium extras.
+ *
+ * Guarded by file_exists() rather than a licence check, for two reasons.
+ * Freemius strips every `__premium_only` file from the WordPress.org build, so
+ * in the free version there is nothing here to find and no premium symbol is
+ * ever named. And in the premium build the file loads whatever the licence
+ * says, which is what lets a carousel built with Pro presets keep rendering
+ * after a licence lapses. Editing is gated in the panel; rendering is not.
+ */
+$loopkit_pro_files = glob( LOOPKIT_PATH . 'includes/pro/*__premium_only.php' );
+
+if ( is_array( $loopkit_pro_files ) ) {
+	foreach ( $loopkit_pro_files as $loopkit_pro_file ) {
+		require_once $loopkit_pro_file;
+	}
+}
 
 LoopKit\Plugin::instance();

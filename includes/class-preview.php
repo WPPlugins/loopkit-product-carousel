@@ -248,7 +248,13 @@ class Preview {
 			'engine'            => Renderer::ENGINE,
 			'defaultPreset'     => \LoopKit\Render\Preset_Library::DEFAULT_PRESET,
 			'presets'           => $library->get_stack_map(),
-			'presetOptions'     => $library->get_options(),
+			// Locked Pro options go through the same path as the usable ones.
+			// applyPresets() in editor.js rewrites this dropdown at runtime, so
+			// anything missing here is silently dropped from the panel the
+			// first time someone saves or deletes a preset.
+			'presetOptions'     => \LoopKit\Pro_Catalog::add_locked_preset_options( $library->get_options() ),
+			'lockedPresets'     => \LoopKit\Pro_Catalog::is_active() ? array() : array_keys( \LoopKit\Pro_Catalog::get_preset_labels() ),
+			'upgradeUrl'        => \LoopKit\Pro_Catalog::get_upgrade_url(),
 			'presetsPath'       => '/' . self::REST_NAMESPACE . Preset_Store::REST_ROUTE,
 			'savedPrefix'       => Preset_Store::ID_PREFIX,
 			'presetNameControl' => Preset_Store::NAME_CONTROL,
@@ -261,6 +267,7 @@ class Preview {
 				'saved'         => __( 'Preset saved. Choose it from Preset on any carousel.', 'loopkit-product-carousel' ),
 				'saveFailed'    => __( 'The preset could not be saved.', 'loopkit-product-carousel' ),
 				'deleteBuiltIn' => __( 'Only presets you saved can be deleted.', 'loopkit-product-carousel' ),
+				'presetIsPro'   => __( 'That preset is part of LoopKit Pro. The carousel has been set back to Classic.', 'loopkit-product-carousel' ),
 				/* translators: %s: name of the saved preset. */
 				'deleteConfirm' => __( 'Delete the saved preset "%s"? Carousels using it will switch to Classic.', 'loopkit-product-carousel' ),
 				'deleted'       => __( 'Preset deleted.', 'loopkit-product-carousel' ),

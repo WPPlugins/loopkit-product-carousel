@@ -1,10 +1,10 @@
 === LoopKit – Product Carousel, Slider & Card Builder for WooCommerce ===
-Contributors: modinatheme
+Contributors: modinatheme, freemius
 Tags: woocommerce, elementor, product carousel, product slider, woocommerce slider
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -84,7 +84,7 @@ Right-to-left layouts, translation-ready strings, WPML and Polylang support, HPO
 * **What you see is what ships.** The editor canvas renders the exact same card as the front end. Not a mockup of it.
 * **Accessibility is free here.** Other carousel plugins put WCAG features behind a Pro licence. That seemed like a strange thing to charge for.
 * **No advertising noise.** No settings page to hunt through, no recommended-plugin panels, no review nags, no activation redirect, no dashboard banners. One welcome notice on the Plugins screen that disappears the moment you dismiss it. That is the whole footprint.
-* **Zero tracking.** No telemetry, no phone-home, no external requests of any kind.
+* **Tracking is opt-in, and skippable.** LoopKit 1.4.0 added licensing through Freemius, which asks once whether you want to share usage data. Skip it and nothing is sent: no telemetry, no phone-home. Say yes and you can change your mind later from the LoopKit page. The carousel itself makes no external requests either way.
 * **Your design, not ours.** Presets set what a card contains; your Style tab decides how it looks.
 * **Built for client work.** Carousel settings live on the widget, so they travel with the page — copy a section to another site and the carousel comes with it.
 
@@ -174,6 +174,11 @@ Yes. Each carousel is independent.
 
 == Changelog ==
 
+= 1.4.0 =
+* New: LoopKit Pro, with sixteen further card presets — twenty-four in total. The free version keeps every element, preset and accessibility feature it had.
+* The free build is unchanged in what it can do. Pro presets appear in the Card Builder marked as Pro; nothing you have already built changes.
+* Licensing is handled by Freemius. The opt-in is skippable, and declining it leaves the plugin working exactly as before.
+
 = 1.3.0 =
 * New: a Stock bar element, showing how much of a product's stock has gone, with an optional threshold so it appears only once stock runs low.
 * New: a Sale countdown element for scheduled sales, ticking down to the end of the sale. The digits are hidden from screen readers, which read the end date once instead of a value every second.
@@ -206,6 +211,9 @@ Yes. Each carousel is independent.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds LoopKit Pro with sixteen more card presets. The free version loses nothing and existing carousels are unchanged.
 
 = 1.3.0 =
 Adds Stock bar and Sale countdown card elements, both of which were planned for Pro. Existing carousels are unchanged.

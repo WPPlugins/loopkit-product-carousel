@@ -70,7 +70,7 @@ trait Card_Controls {
 				'label'       => esc_html__( 'Preset', 'loopkit-product-carousel' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => Preset_Library::DEFAULT_PRESET,
-				'options'     => $presets->get_options(),
+				'options'     => \LoopKit\Pro_Catalog::add_locked_preset_options( $presets->get_options() ),
 				'condition'   => array( Card_Renderer::LAYOUT_CONTROL . '!' => Card_Renderer::LAYOUT_CUSTOM ),
 				'description' => esc_html__( 'Presets are element arrangements, not skins. Colours and type still come from the Style tab, so a preset always looks like your site.', 'loopkit-product-carousel' ),
 			)
@@ -125,6 +125,29 @@ trait Card_Controls {
 				'description' => esc_html__( 'Only presets you saved can be deleted. Carousels using a deleted preset switch to Classic.', 'loopkit-product-carousel' ),
 			)
 		);
+
+		/*
+		 * The second and last upgrade surface, per PRO-PLAN section 5. One row,
+		 * at the foot of the section whose locked options it explains, and only
+		 * when there is no licence. The dashboard notice the PRD allowed was
+		 * dropped deliberately: a quiet admin is part of what this plugin is
+		 * sold on.
+		 */
+		if ( ! \LoopKit\Pro_Catalog::is_active() ) {
+			$this->add_control(
+				'loopkit_go_pro',
+				array(
+					'type'            => Controls_Manager::RAW_HTML,
+					'raw'             => sprintf(
+						'<a class="loopkit-go-pro" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+						esc_url( \LoopKit\Pro_Catalog::get_upgrade_url() ),
+						esc_html__( 'Sixteen more presets with LoopKit Pro', 'loopkit-product-carousel' )
+					),
+					'content_classes' => 'loopkit-go-pro-row',
+					'separator'       => 'before',
+				)
+			);
+		}
 
 		$this->end_controls_section();
 	}

@@ -758,6 +758,51 @@ export function deletePreset( container ) {
  *
  * @return {boolean} Whether the editor was ready to listen to.
  */
+/**
+ * Put a locked Pro preset back, and say why.
+ *
+ * The server already degrades safely — a preset it does not know falls back to
+ * Classic — so this is about telling the user what happened rather than about
+ * protecting the render. Without it, choosing a Pro preset looks like a bug.
+ *
+ * @since 1.4.0
+ *
+ * @param {Object} controlView The control view that changed.
+ * @return {boolean} True when a locked preset was reverted.
+ */
+function revertLockedPreset( controlView ) {
+	const locked = config.lockedPresets || [];
+
+	if ( ! locked.length ) {
+		return false;
+	}
+
+	const container = getContainer( controlView );
+	const chosen = String(
+		getContainerSettings( container )[ config.presetControl ] || ''
+	);
+
+	if ( locked.indexOf( chosen ) === -1 ) {
+		return false;
+	}
+
+	const $e = window.$e;
+
+	if ( ! $e || ! $e.run || ! container ) {
+		return false;
+	}
+
+	$e.run( 'document/elements/settings', {
+		container,
+		settings: { [ config.presetControl ]: config.defaultPreset },
+		options: { external: true },
+	} );
+
+	notify( i18n.presetIsPro || '' );
+
+	return true;
+}
+
 function listenForPresetButtons() {
 	const channel =
 		window.elementor &&
@@ -779,6 +824,19 @@ function listenForPresetButtons() {
 		channel.on( events.delete, ( controlView ) =>
 			deletePreset( getContainer( controlView ) )
 		);
+	}
+
+	// A locked preset can only be chosen when there is no licence, so this
+	// listener costs nothing on a licensed site.
+	if ( ( config.lockedPresets || [] ).length ) {
+		channel.on( 'change', ( controlView ) => {
+			try {
+				revertLockedPreset( controlView );
+			} catch ( e ) {
+				// Elementor's change channel carries views of every kind. One
+				// that does not look like a widget control is not an error.
+			}
+		} );
 	}
 
 	return true;

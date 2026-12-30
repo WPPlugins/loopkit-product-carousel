@@ -70,7 +70,13 @@ trait Card_Controls {
 				'label'       => esc_html__( 'Preset', 'loopkit-product-carousel' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => Preset_Library::DEFAULT_PRESET,
-				'options'     => \LoopKit\Pro_Catalog::add_locked_preset_options( $presets->get_options() ),
+				// Locked options are a panel affordance, and is_active() reads
+				// the licence. register_controls() also runs when a page
+				// renders, so without this guard every front-end page view
+				// asked Freemius about the licence (since 1.4.1).
+				'options'     => $this->loopkit_is_building_panel()
+					? \LoopKit\Pro_Catalog::add_locked_preset_options( $presets->get_options() )
+					: $presets->get_options(),
 				'condition'   => array( Card_Renderer::LAYOUT_CONTROL . '!' => Card_Renderer::LAYOUT_CUSTOM ),
 				'description' => esc_html__( 'Presets are element arrangements, not skins. Colours and type still come from the Style tab, so a preset always looks like your site.', 'loopkit-product-carousel' ),
 			)
@@ -133,7 +139,7 @@ trait Card_Controls {
 		 * dropped deliberately: a quiet admin is part of what this plugin is
 		 * sold on.
 		 */
-		if ( ! \LoopKit\Pro_Catalog::is_active() ) {
+		if ( $this->loopkit_is_building_panel() && ! \LoopKit\Pro_Catalog::is_active() ) {
 			$this->add_control(
 				'loopkit_go_pro',
 				array(

@@ -602,8 +602,22 @@ function applyPresets( response, container ) {
 				? widget.settings.get( config.presetControl )
 				: '';
 
+		/*
+		 * Only a *saved* preset can be deleted, so only a saved one may be
+		 * switched away from here. Without the prefix test this also caught any
+		 * preset the canvas did not know about — which in the free build is
+		 * every Pro preset — so saving one custom preset silently rewrote the
+		 * Pro carousels on the same page. An unknown preset already renders as
+		 * Classic; keeping the stored value means re-licensing restores it.
+		 *
+		 * @since 1.4.1
+		 */
+		const isSaved =
+			config.savedPrefix && 0 === String( chosen ).indexOf( config.savedPrefix );
+
 		if (
 			chosen &&
+			isSaved &&
 			! presetStacks[ chosen ] &&
 			config.defaultPreset &&
 			window.$e &&
@@ -759,11 +773,25 @@ export function deletePreset( container ) {
  * @return {boolean} Whether the editor was ready to listen to.
  */
 /**
- * Put a locked Pro preset back, and say why.
+ * The name of the control a change event carried.
  *
- * The server already degrades safely — a preset it does not know falls back to
- * Classic — so this is about telling the user what happened rather than about
- * protecting the render. Without it, choosing a Pro preset looks like a bug.
+ * @since 1.4.1
+ *
+ * @param {Object} controlView The control view that changed.
+ * @return {string} Control name, or an empty string.
+ */
+function getControlName( controlView ) {
+	const model = controlView && controlView.model;
+
+	if ( ! model || typeof model.get !== 'function' ) {
+		return '';
+	}
+
+	return String( model.get( 'name' ) || '' );
+}
+
+/**
+ * Put a locked Pro preset back, and say why.
  *
  * @since 1.4.0
  *
@@ -774,6 +802,22 @@ function revertLockedPreset( controlView ) {
 	const locked = config.lockedPresets || [];
 
 	if ( ! locked.length ) {
+		return false;
+	}
+
+	/*
+	 * Only a deliberate change to the preset control may revert anything.
+	 *
+	 * Elementor's `change` channel fires for every control of every widget, and
+	 * this function reads the widget's *current* preset rather than the value
+	 * that changed. Without this guard, editing a colour or a gap on a carousel
+	 * that already used a Pro preset rewrote that preset to Classic — and the
+	 * write below is `external`, so it persisted. A lapsed licence must never
+	 * alter what someone already built.
+	 *
+	 * @since 1.4.1
+	 */
+	if ( getControlName( controlView ) !== config.presetControl ) {
 		return false;
 	}
 

@@ -225,7 +225,7 @@ class Admin_Page {
 		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::DISMISS_ACTION ), self::DISMISS_ACTION );
 
 		printf(
-			'<div class="notice notice-info"><p><strong>%1$s</strong> %2$s</p><p><a class="button button-primary" href="%3$s">%4$s</a> <a href="%5$s">%6$s</a></p></div>',
+			'<div class="notice notice-info is-dismissible"><p><strong>%1$s</strong> %2$s</p><p><a class="button button-primary" href="%3$s">%4$s</a> <a href="%5$s">%6$s</a></p></div>',
 			esc_html__( 'LoopKit is ready.', 'loopkit-product-carousel' ),
 			esc_html__( 'Edit any page with Elementor and search the widgets for Product Carousel.', 'loopkit-product-carousel' ),
 			esc_url( self::get_url() ),
@@ -576,7 +576,25 @@ class Admin_Page {
 
 			<section class="loopkit-admin__section" aria-labelledby="loopkit-compare">
 				<h2 id="loopkit-compare" class="loopkit-admin__heading"><?php esc_html_e( 'Free and Pro', 'loopkit-product-carousel' ); ?></h2>
-				<p class="loopkit-admin__note"><?php esc_html_e( 'Everything above stays free. Pro is in development and adds tools for agencies and larger stores.', 'loopkit-product-carousel' ); ?></p>
+				<?php
+				/*
+				 * Pro went on sale on 2026-12-29. Until 1.4.1 this section
+				 * still said it was unreleased and that nothing here was for
+				 * sale, which read as a contradiction next to Freemius' own
+				 * Account menu and told paying customers their purchase did
+				 * not exist. @since 1.4.1
+				 */
+				$loopkit_has_pro = \LoopKit\Pro_Catalog::is_active();
+				?>
+				<p class="loopkit-admin__note">
+					<?php
+					echo esc_html(
+						$loopkit_has_pro
+							? __( 'Everything above stays free. Your Pro licence adds the rest.', 'loopkit-product-carousel' )
+							: __( 'Everything above stays free. Pro adds tools for agencies and larger stores.', 'loopkit-product-carousel' )
+					);
+					?>
+				</p>
 				<div class="loopkit-admin__table-scroll">
 					<table class="loopkit-admin__table">
 						<caption class="screen-reader-text"><?php esc_html_e( 'Features in LoopKit Free and LoopKit Pro', 'loopkit-product-carousel' ); ?></caption>
@@ -584,7 +602,7 @@ class Admin_Page {
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Feature', 'loopkit-product-carousel' ); ?></th>
 								<th scope="col" class="loopkit-admin__col"><?php esc_html_e( 'Free', 'loopkit-product-carousel' ); ?></th>
-								<th scope="col" class="loopkit-admin__col"><?php esc_html_e( 'Pro', 'loopkit-product-carousel' ); ?> <span class="loopkit-admin__soon"><?php esc_html_e( 'Coming soon', 'loopkit-product-carousel' ); ?></span></th>
+								<th scope="col" class="loopkit-admin__col"><?php esc_html_e( 'Pro', 'loopkit-product-carousel' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -598,7 +616,14 @@ class Admin_Page {
 						</tbody>
 					</table>
 				</div>
-				<p class="loopkit-admin__note"><?php esc_html_e( 'Pro is not released yet, and nothing on this page is for sale. The free version is complete as it is.', 'loopkit-product-carousel' ); ?></p>
+				<p class="loopkit-admin__note">
+					<?php if ( $loopkit_has_pro ) : ?>
+						<?php esc_html_e( 'Your licence is active, so every Pro row above is already available in the Card Builder.', 'loopkit-product-carousel' ); ?>
+					<?php else : ?>
+						<?php esc_html_e( 'The free version is complete as it is — nothing above is withheld to sell you an upgrade.', 'loopkit-product-carousel' ); ?>
+						<a href="<?php echo esc_url( \LoopKit\Pro_Catalog::get_upgrade_url() ); ?>"><?php esc_html_e( 'See the Pro plans', 'loopkit-product-carousel' ); ?></a>
+					<?php endif; ?>
+				</p>
 			</section>
 
 			<section class="loopkit-admin__section" aria-labelledby="loopkit-themes">

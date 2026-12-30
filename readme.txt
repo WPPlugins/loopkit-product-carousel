@@ -1,10 +1,10 @@
 === LoopKit – Product Carousel, Slider & Card Builder for WooCommerce ===
-Contributors: modinatheme, freemius
+Contributors: modinatheme
 Tags: woocommerce, elementor, product carousel, product slider, woocommerce slider
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -84,7 +84,7 @@ Right-to-left layouts, translation-ready strings, WPML and Polylang support, HPO
 * **What you see is what ships.** The editor canvas renders the exact same card as the front end. Not a mockup of it.
 * **Accessibility is free here.** Other carousel plugins put WCAG features behind a Pro licence. That seemed like a strange thing to charge for.
 * **No advertising noise.** No settings page to hunt through, no recommended-plugin panels, no review nags, no activation redirect, no dashboard banners. One welcome notice on the Plugins screen that disappears the moment you dismiss it. That is the whole footprint.
-* **Tracking is opt-in, and skippable.** LoopKit 1.4.0 added licensing through Freemius, which asks once whether you want to share usage data. Skip it and nothing is sent: no telemetry, no phone-home. Say yes and you can change your mind later from the LoopKit page. The carousel itself makes no external requests either way.
+* **Tracking is opt-in, and skippable.** LoopKit 1.4.0 added licensing through Freemius. Nothing is sent unless you choose to opt in, which you can do — or undo — from the LoopKit page whenever you like. You are never asked on activation and never nagged afterwards. The carousel itself makes no external requests either way.
 * **Your design, not ours.** Presets set what a card contains; your Style tab decides how it looks.
 * **Built for client work.** Carousel settings live on the widget, so they travel with the page — copy a section to another site and the carousel comes with it.
 
@@ -174,6 +174,17 @@ Yes. Each carousel is independent.
 
 == Changelog ==
 
+= 1.4.1 =
+Fixes the admin behaviour 1.4.0 changed by accident, and two bugs it exposed.
+
+* Activation no longer redirects anywhere. 1.4.0 shipped the licensing SDK with its defaults, which sent people to an opt-in screen before they had seen the plugin, and that screen replaced the LoopKit page.
+* No dashboard banner, no menu badge, and no survey when you deactivate. The 7-day trial that triggered the banner is gone; a 14-day refund covers the same ground.
+* Opting in to diagnostics is still offered on the LoopKit page, and is still entirely optional.
+* Fixed: with no active licence, editing any setting on a carousel that used a Pro preset silently reset that preset and saved the change. Existing pages are never altered now.
+* Fixed: sale countdowns inside a looping carousel's duplicate slides stayed frozen on the server-rendered date.
+* Fixed: the LoopKit page said Pro was unreleased and not for sale, which was no longer true.
+* Licence checks no longer run while a page renders on the front end.
+
 = 1.4.0 =
 * New: LoopKit Pro, with sixteen further card presets — twenty-four in total. The free version keeps every element, preset and accessibility feature it had.
 * The free build is unchanged in what it can do. Pro presets appear in the Card Builder marked as Pro; nothing you have already built changes.
@@ -211,6 +222,9 @@ Yes. Each carousel is independent.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Restores the quiet admin: no activation redirect, no banners, no deactivation survey. Fixes a bug where an inactive licence could reset a card preset you had already saved.
 
 = 1.4.0 =
 Adds LoopKit Pro with sixteen more card presets. The free version loses nothing and existing carousels are unchanged.

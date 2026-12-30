@@ -73,7 +73,8 @@ class Pro_Catalog {
 	/**
 	 * Whether this site may use Pro features.
 	 *
-	 * Admin and editor only — never called while rendering a carousel. A
+	 * Admin and editor only. Callers guard with loopkit_is_building_panel();
+	 * before 1.4.1 the card controls did not, so this ran on every page view. A
 	 * missing `loopkit_is_pro()` means the licensing file did not load, which
 	 * is treated as "not licensed" rather than as an error.
 	 *

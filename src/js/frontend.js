@@ -194,6 +194,18 @@ function createLazyCarousel( root ) {
 		.then( ( { default: create } ) => {
 			if ( ! cancelled ) {
 				inner = create( root );
+
+				/*
+				 * Swiper's loop mode builds its duplicate slides here, after
+				 * boot() has already collected the countdown nodes. Without
+				 * this the clones keep the server-rendered date while the real
+				 * slides tick, so one product shows two different times in the
+				 * same carousel. boot() in countdown.js is idempotent, so a
+				 * node already ticking is not added twice.
+				 *
+				 * @since 1.4.1
+				 */
+				bootCountdowns( root );
 			}
 		} )
 		.catch( () => {

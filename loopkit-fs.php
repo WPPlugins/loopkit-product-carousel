@@ -47,10 +47,7 @@ if ( !function_exists( 'loopkit_fs' ) ) {
                 'premium_suffix'   => 'Pro',
                 'has_addons'       => false,
                 'has_paid_plans'   => true,
-                'trial'            => array(
-                    'days'               => 7,
-                    'is_require_payment' => false,
-                ),
+                'anonymous_mode'   => true,
                 'menu'             => array(
                     'slug'       => 'loopkit',
                     'first-path' => 'admin.php?page=loopkit',
@@ -68,6 +65,26 @@ if ( !function_exists( 'loopkit_fs' ) ) {
 
     // Start it up, and signal that the SDK is ready.
     loopkit_fs();
+    /*
+     * Restore the quiet admin LoopKit is sold on.
+     *
+     * 1.4.0 shipped fs_dynamic_init() with no filters, so every Freemius
+     * default applied: activation redirected to the opt-in screen, that screen
+     * replaced the LoopKit page, a trial banner appeared a day later and
+     * returned monthly, and clicking Deactivate opened a survey. readme.txt
+     * promised the opposite of all of it, which is a reason to uninstall and a
+     * reason to leave a one-star review.
+     *
+     * 'anonymous_mode' above stops the SDK treating a fresh install as
+     * activation mode, which is what caused both the redirect and the menu
+     * override. These three filters close the rest. Opting in is still offered
+     * on the LoopKit page for anyone who wants it; it is just never forced.
+     *
+     * @since 1.4.1
+     */
+    loopkit_fs()->add_filter( 'redirect_on_activation', '__return_false' );
+    loopkit_fs()->add_filter( 'show_trial', '__return_false' );
+    loopkit_fs()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
     do_action( 'loopkit_fs_loaded' );
 }
 if ( !function_exists( 'loopkit_uninstall_cleanup' ) ) {

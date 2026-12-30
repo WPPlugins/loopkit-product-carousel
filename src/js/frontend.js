@@ -52,6 +52,13 @@ export function destroy( root ) {
 		instance.destroy();
 	}
 
+	// The observer holds its targets strongly, so a root torn down before it
+	// ever intersected would stay in the target list for the life of the page.
+	// Every editor control change leaked one detached subtree. @since 1.4.2
+	if ( observer ) {
+		observer.unobserve( root );
+	}
+
 	instances.delete( root );
 	root.removeAttribute( 'data-loopkit-ready' );
 }
@@ -242,5 +249,40 @@ if ( 'loading' === document.readyState ) {
 } else {
 	boot();
 }
+
+/*
+ * Carousels that arrive after the first paint.
+ *
+ * DOMContentLoaded was the only entry point until 1.4.2, so a LoopKit carousel
+ * inside an Elementor Pro Loop Grid or Loop Carousel item fetched by Load More
+ * or infinite scroll was never initialised: the markup sat there with the
+ * viewport's overflow hidden, showing a clipped row with dead arrows.
+ *
+ * Elementor's init event is jQuery-triggered and unreachable from a native
+ * listener, so this polls for the post-init marker the same way preview.js
+ * does. boot() skips roots it has already built, so catching up is free.
+ *
+ * @since 1.4.2
+ */
+( function listenForLateCarousels( waited = 0 ) {
+	const frontend = window.elementorFrontend;
+
+	if ( frontend && frontend.hooks && frontend.elementsHandler ) {
+		[ 'loopkit-product-carousel', 'loopkit-category-carousel' ].forEach(
+			( type ) =>
+				frontend.hooks.addAction(
+					`frontend/element_ready/${ type }.default`,
+					( $scope ) => $scope && $scope[ 0 ] && boot( $scope[ 0 ] )
+				)
+		);
+
+		return;
+	}
+
+	// Elementor may simply not be on this page; stop after a few seconds.
+	if ( waited < 5000 ) {
+		window.setTimeout( () => listenForLateCarousels( waited + 100 ), 100 );
+	}
+} )();
 
 export default LoopKit;

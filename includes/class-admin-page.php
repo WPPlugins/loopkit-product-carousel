@@ -641,15 +641,28 @@ class Admin_Page {
 					<h2 id="loopkit-changelog" class="loopkit-admin__heading"><?php esc_html_e( 'Changelog', 'loopkit-product-carousel' ); ?></h2>
 					<?php if ( empty( $changelog ) ) : ?>
 						<p><?php esc_html_e( 'No changes recorded yet.', 'loopkit-product-carousel' ); ?></p>
-					<?php endif; ?>
-					<?php foreach ( $changelog as $entry ) : ?>
-						<h3 class="loopkit-admin__release"><span class="loopkit-admin__number"><?php echo esc_html( $entry['version'] ); ?></span></h3>
-						<ul class="loopkit-admin__changes">
-							<?php foreach ( $entry['changes'] as $change ) : ?>
-								<li><?php echo esc_html( $change ); ?></li>
+					<?php else : ?>
+						<?php
+						/*
+						 * Every release is listed, so this grows without end and
+						 * pushed the rest of the page down. A scrollable region
+						 * needs tabindex="0" and a name, or someone navigating by
+						 * keyboard can never reach the content inside it.
+						 *
+						 * @since 1.4.1
+						 */
+						?>
+						<div class="loopkit-admin__changelog-scroll" tabindex="0" role="region" aria-labelledby="loopkit-changelog">
+							<?php foreach ( $changelog as $entry ) : ?>
+								<h3 class="loopkit-admin__release"><span class="loopkit-admin__number"><?php echo esc_html( $entry['version'] ); ?></span></h3>
+								<ul class="loopkit-admin__changes">
+									<?php foreach ( $entry['changes'] as $change ) : ?>
+										<li><?php echo esc_html( $change ); ?></li>
+									<?php endforeach; ?>
+								</ul>
 							<?php endforeach; ?>
-						</ul>
-					<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 				</section>
 
 				<aside class="loopkit-admin__aside" aria-labelledby="loopkit-help">

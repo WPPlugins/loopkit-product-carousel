@@ -16,7 +16,18 @@
  * @since 1.0.0
  */
 
-const WIDGET_HOOK = 'frontend/element_ready/loopkit-product-carousel.default';
+/*
+ * Both widget types. Only the product carousel was listed until 1.4.2, so the
+ * Category Carousel was built once on first render and never rebuilt: every
+ * control change replaced its markup and left an uninitialised, clipped row
+ * for the rest of the editing session.
+ *
+ * @since 1.4.2
+ */
+const WIDGET_HOOKS = [
+	'frontend/element_ready/loopkit-product-carousel.default',
+	'frontend/element_ready/loopkit-category-carousel.default',
+];
 
 /**
  * Rebuild every carousel inside a freshly rendered widget.
@@ -73,7 +84,9 @@ function isFrontendReady() {
  */
 function start( waited ) {
 	if ( isFrontendReady() ) {
-		window.elementorFrontend.hooks.addAction( WIDGET_HOOK, onWidgetReady );
+		WIDGET_HOOKS.forEach( ( hook ) =>
+			window.elementorFrontend.hooks.addAction( hook, onWidgetReady )
+		);
 
 		// The first render may already have happened while we were waiting.
 		if ( window.LoopKit ) {

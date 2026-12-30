@@ -4,7 +4,7 @@ Tags: woocommerce, elementor, product carousel, product slider, woocommerce slid
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,16 @@ Yes. Each carousel is independent.
 
 == Changelog ==
 
+= 1.4.2 =
+Fixes a conflict with Elementor's own carousels that could collapse a LoopKit carousel to a single column.
+
+* Fixed: LoopKit's slides used Swiper's default class names, which Elementor's own carousel stylesheet also styles. On a page where a LoopKit carousel sat above an Elementor one, every slide stretched to full width and the carousel showed one product at a time. The editor used a different stylesheet order and looked correct, so the problem only appeared on the published page.
+* Fixed: a carousel loaded after the page — inside an Elementor Pro Loop Grid using Load More, or any AJAX-inserted content — was never started, leaving a clipped row with dead arrows.
+* Fixed: the Category Carousel stopped updating in the Elementor canvas after its first render.
+* Fixed: arrows placed over the slides could be covered by them, so a click opened the product instead of moving the carousel.
+* Fixed: a memory leak when a carousel was removed before it scrolled into view.
+* The changelog on the LoopKit page is now a scrollable panel instead of growing without end.
+
 = 1.4.1 =
 Fixes the admin behaviour 1.4.0 changed by accident, and two bugs it exposed.
 
@@ -222,6 +232,9 @@ Fixes the admin behaviour 1.4.0 changed by accident, and two bugs it exposed.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Fixes a conflict with Elementor's own carousels that could show only one product per slide, and starts carousels that load after the page.
 
 = 1.4.1 =
 Restores the quiet admin: no activation redirect, no banners, no deactivation survey. Fixes a bug where an inactive licence could reset a card preset you had already saved.

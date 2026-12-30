@@ -170,6 +170,11 @@
 // Arrow positions.
 
 .loopkit-carousel__arrows {
+	// Any plugin or theme that makes the viewport a stacking context — Elementor's
+	// Swiper sheet sets `.swiper{z-index:1}` — would otherwise paint the slides
+	// over these, and hit-testing follows paint order, so arrow clicks landed on
+	// the product link underneath. @since 1.4.2
+	z-index: 2;
 	display: flex;
 	gap: var(--loopkit-control-gap, 8px);
 	align-items: center;

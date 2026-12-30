@@ -328,8 +328,8 @@ class Renderer {
 
 		$html .= $this->render_rotation_control( $config );
 
-		$html .= '<div class="loopkit-carousel__viewport swiper">';
-		$html .= '<div class="loopkit-carousel__track swiper-wrapper" aria-live="' . esc_attr( $config['autoplay'] ? 'off' : 'polite' ) . '">';
+		$html .= '<div class="loopkit-carousel__viewport">';
+		$html .= '<div class="loopkit-carousel__track" aria-live="' . esc_attr( $config['autoplay'] ? 'off' : 'polite' ) . '">';
 		$html .= $slides;
 		$html .= '</div>';
 		$html .= '</div>';
@@ -358,7 +358,7 @@ class Renderer {
 			$total
 		);
 
-		return '<div class="loopkit-carousel__slide swiper-slide"'
+		return '<div class="loopkit-carousel__slide"'
 			. ' role="group"'
 			. ' aria-roledescription="' . esc_attr__( 'slide', 'loopkit-product-carousel' ) . '"'
 			. ' aria-label="' . esc_attr( $label ) . '"'
@@ -941,10 +941,10 @@ class Renderer {
 		$template .= '</button>';
 		$template .= '<# } #>';
 
-		$template .= '<div class="loopkit-carousel__viewport swiper">';
-		$template .= '<div class="loopkit-carousel__track swiper-wrapper" aria-live="{{ loopkitConfig.autoplay ? \'off\' : \'polite\' }}">';
+		$template .= '<div class="loopkit-carousel__viewport">';
+		$template .= '<div class="loopkit-carousel__track" aria-live="{{ loopkitConfig.autoplay ? \'off\' : \'polite\' }}">';
 		$template .= '<# _.each( loopkitSlides, function( ' . $item_var . ', loopkitIndex ) { #>';
-		$template .= '<div class="loopkit-carousel__slide swiper-slide"';
+		$template .= '<div class="loopkit-carousel__slide"';
 		$template .= ' role="group"';
 		$template .= ' aria-roledescription="' . esc_attr__( 'slide', 'loopkit-product-carousel' ) . '"';
 		$template .= ' aria-label="{{ ' . $slide_label . '.replace( "%1$d", loopkitIndex + 1 ).replace( "%2$d", loopkitSlides.length ) }}"';

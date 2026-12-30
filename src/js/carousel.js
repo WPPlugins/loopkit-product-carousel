@@ -188,7 +188,7 @@ export default function createCarousel( root ) {
 		instance.slides.forEach( ( slide ) => {
 			setInert(
 				slide,
-				! slide.classList.contains( 'swiper-slide-visible' )
+				! slide.classList.contains( 'loopkit-carousel__slide--visible' )
 			);
 		} );
 	};
@@ -412,6 +412,24 @@ export default function createCarousel( root ) {
 		// loopkit_carousel_options must not be able to switch either off.
 		a11y: false,
 		watchSlidesProgress: true,
+		// Swiper's default class names are shared ground. Elementor registers
+		// the raw Swiper 8 stylesheet globally whenever any of its own
+		// carousels is on the page, and that sheet sets
+		// `.swiper-slide{width:100%;height:100%}` at the same specificity as
+		// LoopKit's own slide rule — so source order decided the layout, and a
+		// LoopKit carousel placed above an Elementor one collapsed to a single
+		// column. The editor enqueues in a different order and always looked
+		// right, which is the worst way for a bug to behave. Telling Swiper to
+		// use LoopKit's own names removes the shared ground entirely.
+		//
+		// @since 1.4.2
+		wrapperClass: 'loopkit-carousel__track',
+		slideClass: 'loopkit-carousel__slide',
+		slideVisibleClass: 'loopkit-carousel__slide--visible',
+		slideActiveClass: 'loopkit-carousel__slide--active',
+		slideNextClass: 'loopkit-carousel__slide--next',
+		slidePrevClass: 'loopkit-carousel__slide--prev',
+		containerModifierClass: 'loopkit-carousel--s-',
 		speed: reduced ? 0 : options.speed,
 		autoplay: reduced ? false : options.autoplay,
 		navigation:
@@ -454,6 +472,24 @@ export default function createCarousel( root ) {
 		// about the carousel is open to change.
 		a11y: false,
 		watchSlidesProgress: true,
+		// Swiper's default class names are shared ground. Elementor registers
+		// the raw Swiper 8 stylesheet globally whenever any of its own
+		// carousels is on the page, and that sheet sets
+		// `.swiper-slide{width:100%;height:100%}` at the same specificity as
+		// LoopKit's own slide rule — so source order decided the layout, and a
+		// LoopKit carousel placed above an Elementor one collapsed to a single
+		// column. The editor enqueues in a different order and always looked
+		// right, which is the worst way for a bug to behave. Telling Swiper to
+		// use LoopKit's own names removes the shared ground entirely.
+		//
+		// @since 1.4.2
+		wrapperClass: 'loopkit-carousel__track',
+		slideClass: 'loopkit-carousel__slide',
+		slideVisibleClass: 'loopkit-carousel__slide--visible',
+		slideActiveClass: 'loopkit-carousel__slide--active',
+		slideNextClass: 'loopkit-carousel__slide--next',
+		slidePrevClass: 'loopkit-carousel__slide--prev',
+		containerModifierClass: 'loopkit-carousel--s-',
 		on: {
 			afterInit: ( instance ) => {
 				syncSlides( instance );

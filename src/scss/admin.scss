@@ -406,3 +406,27 @@
 		font-size: 40px;
 	}
 }
+
+.loopkit-admin .loopkit-admin__changelog-scroll {
+	max-height: 420px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-right: 16px;
+	// The fade says there is more below without adding chrome. It sits behind
+	// the text, so it never dims what you are reading.
+	background:
+		linear-gradient(#fff 30%, rgba(255, 255, 255, 0)) top / 100% 24px no-repeat,
+		linear-gradient(rgba(255, 255, 255, 0), #fff 70%) bottom / 100% 24px no-repeat,
+		radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, .08), transparent) top / 100% 8px no-repeat,
+		radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, .08), transparent) bottom / 100% 8px no-repeat;
+	background-attachment: local, local, scroll, scroll;
+}
+
+.loopkit-admin .loopkit-admin__changelog-scroll:focus-visible {
+	outline: 2px solid #3858e9;
+	outline-offset: 2px;
+}
+
+.loopkit-admin .loopkit-admin__changelog-scroll .loopkit-admin__release:first-child {
+	margin-top: 0;
+}

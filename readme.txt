@@ -4,7 +4,7 @@ Tags: woocommerce, elementor, product carousel, product slider, woocommerce slid
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,19 @@ Yes. Each carousel is independent.
 
 == Changelog ==
 
+= 1.5.0 =
+Adds carousel layouts. Five of them, all in Pro.
+
+* New: a Layout control on the carousel. Slider is the free layout and works exactly as before.
+* New (Pro): **Ticker** — a continuous marquee rather than a slider. Pauses on hover, on keyboard focus, and from a button that is always on screen, and does not move at all for anyone who asks for reduced motion.
+* New (Pro): **Vertical** — the carousel scrolls up and down instead of across.
+* New (Pro): **Coverflow** — the centred product sits in front, its neighbours angled behind it.
+* New (Pro): **Multi-row** — two rows of products scrolling together.
+* New (Pro): **Thumbnails** — the pagination dots become the products themselves. The strip is one keyboard stop with arrow keys between the thumbnails, not a second carousel to tab through.
+* New: the `loopkit_layouts` filter, so a developer can register a layout of their own, with its own Swiper options.
+* Each layout downloads only what it needs. Vertical and Thumbnails add nothing at all; Ticker adds 358 bytes, Multi-row 1.1 KB, Coverflow 1.4 KB. A page with no carousel still downloads none of it.
+* A page saved with a Pro layout keeps rendering if the licence lapses — it draws as a slider, and the saved setting is never rewritten, so re-licensing restores it untouched.
+
 = 1.4.2 =
 Fixes a conflict with Elementor's own carousels that could collapse a LoopKit carousel to a single column.
 
@@ -232,6 +245,9 @@ Fixes the admin behaviour 1.4.0 changed by accident, and two bugs it exposed.
 * A LoopKit admin page with a quick start, documentation, support and this changelog.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds a Layout control with five Pro layouts: Ticker, Vertical, Coverflow, Multi-row and Thumbnails. Existing carousels are unchanged — Slider is the default and behaves exactly as before.
 
 = 1.4.2 =
 Fixes a conflict with Elementor's own carousels that could show only one product per slide, and starts carousels that load after the page.

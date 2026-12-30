@@ -24,6 +24,14 @@ defined( 'ABSPATH' ) || exit;
  * @since 1.0.0
  */
 trait Carousel_Controls {
+	/*
+	 * loopkit_is_building_panel() comes from here. It was reachable before
+	 * only because the widget happens to compose Query_Controls, which
+	 * composes Panel_Options — so this trait worked by luck of assembly
+	 * order. Stating the dependency means a widget can use this trait on
+	 * its own. @since 1.5.0
+	 */
+	use Panel_Options;
 
 	/**
 	 * Register the layout section.
@@ -38,6 +46,33 @@ trait Carousel_Controls {
 			array(
 				'label' => esc_html__( 'Layout', 'loopkit-product-carousel' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+
+		/*
+		 * Layout comes first: it decides what the rest of this section even
+		 * means. A ticker has no columns to speak of and no pagination, so the
+		 * controls that do not apply are hidden by condition rather than left
+		 * on screen doing nothing.
+		 *
+		 * The select is built from Layout_Catalog, which appends the Pro
+		 * layouts as locked options when there is no licence. Choosing one is
+		 * reverted in the panel, and the server resolves an unavailable layout
+		 * back to Slider — so a page saved with a Pro layout keeps rendering
+		 * after a licence lapses, it simply renders as a slider.
+		 *
+		 * @since 1.5.0
+		 */
+		$this->add_control(
+			\LoopKit\Layout_Catalog::CONTROL,
+			array(
+				'label'       => esc_html__( 'Layout', 'loopkit-product-carousel' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => \LoopKit\Layout_Catalog::DEFAULT_LAYOUT,
+				'options'     => $this->loopkit_is_building_panel()
+					? \LoopKit\Layout_Catalog::get_options()
+					: array(),
+				'description' => esc_html__( 'Slider steps through products. Ticker scrolls them continuously, and pauses on hover, on focus, and for anyone who asks for reduced motion.', 'loopkit-product-carousel' ),
 			)
 		);
 

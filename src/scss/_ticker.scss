@@ -1,0 +1,77 @@
+// The ticker layout.
+//
+// A marquee, not a slider: the track translates continuously rather than
+// settling on a slide. That is why it is its own engine — Swiper's model of an
+// active index, snap points and pagination describes something a ticker does
+// not have.
+//
+// The movement is one transform on the track, so it stays on the compositor
+// and holds 60fps on a mid-range phone. Nothing here animates a layout
+// property.
+
+.loopkit-carousel--layout-ticker {
+	--loopkit-ticker-duration: 40s;
+
+	.loopkit-carousel__viewport {
+		// Masked at both ends so products enter and leave rather than being
+		// cut off against the edge of the box.
+		mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+	}
+
+	// The duplicate wrapper must not become a flex item of its own, or the
+	// whole second copy stacks into one column. `display: contents` takes the
+	// wrapper out of the box tree and promotes its slides to siblings of the
+	// originals, which is exactly the continuous row the animation needs. The
+	// element still carries aria-hidden and inert, so it stays invisible to
+	// assistive technology and to the Tab key.
+	.loopkit-carousel__echo {
+		display: contents;
+	}
+
+	.loopkit-carousel__track {
+		// The second copy of the slides sits directly after the first, so the
+		// track can translate exactly half its width and land on an identical
+		// frame. Any other distance shows a seam.
+		animation: loopkit-ticker var(--loopkit-ticker-duration) linear infinite;
+		width: max-content;
+	}
+
+	// Pausing on hover and on focus-within both, so a keyboard user reading a
+	// product title gets the same courtesy as a mouse user.
+	&:hover .loopkit-carousel__track,
+	&:focus-within .loopkit-carousel__track {
+		animation-play-state: paused;
+	}
+
+	// WCAG 2.2.2: moving content needs a control that is always available, not
+	// only on hover. The rotation button the autoplay slider already uses is
+	// reused here rather than inventing a second kind of pause.
+	&[data-loopkit-paused="true"] .loopkit-carousel__track {
+		animation-play-state: paused;
+	}
+
+	// A ticker has no slide to step to, so the controls that imply one go.
+	.loopkit-carousel__arrows,
+	.loopkit-carousel__pagination {
+		display: none;
+	}
+}
+
+@keyframes loopkit-ticker {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+// Reduced motion means no motion. The duplicated slides stay in the DOM and
+// the track simply sits still, which leaves a readable row of products rather
+// than an empty box.
+@media (prefers-reduced-motion: reduce) {
+	.loopkit-carousel--layout-ticker .loopkit-carousel__track {
+		animation: none;
+	}
+}

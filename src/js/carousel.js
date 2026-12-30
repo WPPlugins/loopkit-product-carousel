@@ -17,6 +17,7 @@ import {
 	Navigation,
 	Pagination,
 } from 'swiper/modules';
+import loadModules from './swiper/modules';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
@@ -139,6 +140,7 @@ export default function createCarousel( root ) {
 	const options = readOptions( root );
 	const rotation = root.querySelector( '[data-loopkit-rotation]' );
 	const paginationEl = root.querySelector( '[data-loopkit-pagination]' );
+	const thumbs = Array.from( root.querySelectorAll( '[data-loopkit-thumb]' ) );
 	const prevEl = root.querySelector( '[data-loopkit-arrow="prev"]' );
 	const nextEl = root.querySelector( '[data-loopkit-arrow="next"]' );
 	// Read from the element: the editor config this used to come from is not
@@ -205,7 +207,39 @@ export default function createCarousel( root ) {
 	 *
 	 * @param {Object} instance The Swiper instance.
 	 */
+	/*
+	 * The thumbnail strip, when the server drew one.
+	 *
+	 * Swiper's pagination is off for this layout, so the active state is ours
+	 * to keep. The buttons carry the bullet class, which means syncControls
+	 * below then gives them `aria-current` and the roving tabindex without
+	 * knowing they are thumbnails — one Tab stop for the strip, arrow keys
+	 * within it, exactly as the dots behave.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param {Object} instance The Swiper instance.
+	 */
+	const syncThumbnails = ( instance ) => {
+		if ( ! thumbs.length ) {
+			return;
+		}
+
+		// realIndex rather than activeIndex, so a looping carousel highlights
+		// the product rather than whichever duplicate is on screen.
+		const current = instance.realIndex || 0;
+
+		thumbs.forEach( ( thumb, index ) => {
+			thumb.classList.toggle(
+				'loopkit-carousel__bullet--active',
+				index === current
+			);
+		} );
+	};
+
 	const syncControls = ( instance ) => {
+		syncThumbnails( instance );
+
 		if ( paginationEl ) {
 			const bullets = Array.from(
 				paginationEl.querySelectorAll( '.loopkit-carousel__bullet' )
@@ -465,8 +499,30 @@ export default function createCarousel( root ) {
 		} )
 	);
 
-	swiper = new Swiper( viewport, {
-		...config,
+	/*
+	 * Modules a layout asked for, fetched before Swiper is built.
+	 *
+	 * Swiper takes its modules at construction, so this is the one thing that
+	 * cannot happen afterwards. Everything below is already written to cope
+	 * with `swiper` being null for a moment: destroy() guards on it, and the
+	 * handle is returned immediately either way, so the caller never waits.
+	 *
+	 * @since 1.5.0
+	 */
+	const extraModules = Array.isArray( config.loopkitModules ) ? config.loopkitModules : [];
+
+	delete config.loopkitModules;
+
+	let destroyed = false;
+
+	const build = ( loaded ) => {
+		if ( destroyed ) {
+			return;
+		}
+
+		swiper = new Swiper( viewport, {
+			...config,
+			modules: config.modules.concat( loaded ),
 		// Re-applied after the options event, so a listener cannot switch off
 		// the two settings LoopKit's accessibility depends on. Everything else
 		// about the carousel is open to change.
@@ -505,16 +561,34 @@ export default function createCarousel( root ) {
 			// syncing there left the slide just scrolled away focusable.
 			// setTranslate fires after those classes are recalculated, and on
 			// every drag frame too.
-			setTranslate: syncSlides,
-			resize: syncSlides,
-		},
+				setTranslate: syncSlides,
+				resize: syncSlides,
+			},
+		} );
+	};
+
+	thumbs.forEach( ( thumb, index ) => {
+		listen( thumb, 'click', () => {
+			if ( swiper ) {
+				swiper.slideToLoop ? swiper.slideToLoop( index ) : swiper.slideTo( index );
+			}
+		} );
 	} );
+
+	if ( extraModules.length ) {
+		// A module that will not load must not stop the carousel: build
+		// without it, which degrades the effect rather than the page.
+		loadModules( extraModules ).then( build ).catch( () => build( [] ) );
+	} else {
+		build( [] );
+	}
 
 	return {
 		get swiper() {
 			return swiper;
 		},
 		destroy() {
+			destroyed = true;
 			cleanups.forEach( ( off ) => off() );
 			cleanups.length = 0;
 

@@ -240,6 +240,43 @@ function createLazyCarousel( root ) {
 
 register( 'swiper', createLazyCarousel );
 
+/*
+ * The ticker is CSS, so its engine only has to wire the pause control. It is
+ * still a lazy chunk: a page with no ticker on it should not carry the code,
+ * and the free build can never emit `data-loopkit-carousel="ticker"` because
+ * the layout that does is registered by a Pro-only file.
+ *
+ * @since 1.5.0
+ */
+register( 'ticker', ( root ) => {
+	let inner = null;
+	let cancelled = false;
+
+	const ready = import( /* webpackChunkName: "loopkit-ticker" */ './ticker' )
+		.then( ( { default: create } ) => {
+			if ( ! cancelled ) {
+				inner = create( root );
+			}
+		} )
+		.catch( () => {
+			// The chunk could not be fetched. The CSS animation runs anyway;
+			// what is lost is the pause button, so stop the movement rather
+			// than leave motion no one can stop.
+			root.setAttribute( 'data-loopkit-paused', 'true' );
+		} );
+
+	return {
+		ready,
+		destroy() {
+			cancelled = true;
+
+			if ( inner ) {
+				inner.destroy();
+			}
+		},
+	};
+} );
+
 const LoopKit = { register, boot, destroy, init };
 
 window.LoopKit = LoopKit;

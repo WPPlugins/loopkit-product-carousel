@@ -87,6 +87,35 @@ export function normalize( settings ) {
 		}
 	} );
 
+	/*
+	 * Columns, as numbers. Elementor stores a responsive slider as an object
+	 * with a `size`, and an unset breakpoint inherits the one above it — which
+	 * is why each falls back to the previous rather than to a constant.
+	 *
+	 * @since 1.5.0
+	 */
+	if ( schema.columns ) {
+		const size = ( control, fallback ) => {
+			const value = raw[ control ];
+			const found = value && typeof value === 'object' ? value.size : value;
+
+			if ( found === undefined || found === null || found === '' ) {
+				return fallback;
+			}
+
+			return Math.max( 1, Math.min( 8, parseInt( found, 10 ) || fallback ) );
+		};
+
+		const desktop = size( schema.columns.desktop, 4 );
+		const tablet = size( schema.columns.tablet, Math.min( 3, desktop ) );
+
+		out.columns = {
+			desktop,
+			tablet,
+			mobile: size( schema.columns.mobile, 1 ),
+		};
+	}
+
 	Object.keys( schema.text || {} ).forEach( ( key ) => {
 		const value = raw[ schema.text[ key ] ];
 

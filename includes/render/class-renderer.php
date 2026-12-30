@@ -254,7 +254,7 @@ class Renderer {
 			return '';
 		}
 
-		return $this->render_wrapper( $slides, $config );
+		return $this->render_wrapper( $slides, $config, $this->render_thumbnails( $products, $config ) );
 	}
 
 	/**
@@ -306,13 +306,85 @@ class Renderer {
 	 * @param array  $config Normalised settings.
 	 * @return string
 	 */
-	private function render_wrapper( $slides, array $config ) {
+	/**
+	 * The thumbnail strip, when the layout asks for one.
+	 *
+	 * Rendered server-side because only the server knows the products. Each
+	 * thumbnail carries the bullet class on purpose: the keyboard and ARIA
+	 * handling the pagination dots already have — one Tab stop, arrow keys
+	 * between them, `aria-current` on the active one — then applies unchanged,
+	 * instead of a second set of tab stops pointing at the same products.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param array $products Products being drawn.
+	 * @param array $config   Normalised settings.
+	 * @return string
+	 */
+	private function render_thumbnails( array $products, array $config ) {
+		if ( 'thumbnails' !== $config['layout'] ) {
+			return '';
+		}
+
+		$items = '';
+		$index = 0;
+
+		foreach ( $products as $product ) {
+			if ( ! $product instanceof \WC_Product ) {
+				continue;
+			}
+
+			$image = $product->get_image(
+				'woocommerce_thumbnail',
+				array(
+					// The strip is a control, not content: the product name is
+					// already on the button, so an alt here would say it twice.
+					'alt'     => '',
+					'loading' => 'lazy',
+				)
+			);
+
+			$items .= '<button type="button"'
+				. ' class="loopkit-carousel__bullet loopkit-carousel__thumb"'
+				. ' data-loopkit-thumb="' . esc_attr( (string) $index ) . '"'
+				. ' tabindex="' . ( 0 === $index ? '0' : '-1' ) . '">'
+				. $image
+				. '<span class="screen-reader-text">' . esc_html( $product->get_name() ) . '</span>'
+				. '</button>';
+
+			++$index;
+		}
+
+		if ( '' === $items ) {
+			return '';
+		}
+
+		return '<div class="loopkit-carousel__pagination loopkit-carousel__pagination--thumbnails"'
+			. ' data-loopkit-pagination="thumbnails"'
+			. ' role="group"'
+			. ' aria-label="' . esc_attr__( 'Choose which products to display', 'loopkit-product-carousel' ) . '">'
+			. $items
+			. '</div>';
+	}
+
+	/**
+	 * Wrap the slides in the carousel's own markup.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $slides     Rendered slides.
+	 * @param array  $config     Normalised settings.
+	 * @param string $thumbnails Thumbnail strip, when the layout draws one.
+	 * @return string
+	 */
+	private function render_wrapper( $slides, array $config, $thumbnails = '' ) {
 		$classes = array(
 			'loopkit-carousel',
 			'loopkit-carousel--arrows-' . $config['arrow_position'],
 			'loopkit-carousel--arrow-' . $config['arrow_style'],
 			'loopkit-carousel--pagination-' . $config['pagination'],
 			'loopkit-carousel--hover-' . $config['hover_effect'],
+			'loopkit-carousel--layout-' . $config['layout'],
 		);
 
 		if ( $config['autoplay'] ) {
@@ -320,7 +392,11 @@ class Renderer {
 		}
 
 		$html = '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"'
-			. ' data-loopkit-carousel="' . esc_attr( self::ENGINE ) . '"'
+			// The engine is what JS looks up in its factory registry; the
+			// layout is what CSS styles. One engine can draw several layouts,
+			// so both are named rather than one standing in for the other.
+			. ' data-loopkit-carousel="' . esc_attr( \LoopKit\Layout_Catalog::engine_for( $config['layout'] ) ) . '"'
+			. ' data-loopkit-layout="' . esc_attr( $config['layout'] ) . '"'
 			. " data-loopkit-options='" . esc_attr( wp_json_encode( $this->get_carousel_options( $config ) ) ) . "'"
 			. ' role="region"'
 			. ' aria-roledescription="' . esc_attr__( 'carousel', 'loopkit-product-carousel' ) . '"'
@@ -329,13 +405,26 @@ class Renderer {
 		$html .= $this->render_rotation_control( $config );
 
 		$html .= '<div class="loopkit-carousel__viewport">';
-		$html .= '<div class="loopkit-carousel__track" aria-live="' . esc_attr( $config['autoplay'] ? 'off' : 'polite' ) . '">';
+		$html .= '<div class="loopkit-carousel__track" aria-live="' . esc_attr( $config['autoplay'] || 'ticker' === $config['layout'] ? 'off' : 'polite' ) . '">';
 		$html .= $slides;
+
+		/*
+		 * The ticker translates the track by exactly half its width and lands
+		 * on an identical frame, which is what makes the loop seamless — any
+		 * other distance shows a seam. That requires a second copy of the
+		 * slides, and the copy is marked `inert` and `aria-hidden` so the same
+		 * products are neither announced twice nor collected twice by the Tab
+		 * key. @since 1.5.0
+		 */
+		if ( 'ticker' === $config['layout'] ) {
+			$html .= '<div class="loopkit-carousel__echo" aria-hidden="true" inert>' . $slides . '</div>';
+		}
+
 		$html .= '</div>';
 		$html .= '</div>';
 
 		$html .= $this->render_arrows( $config );
-		$html .= $this->render_pagination( $config );
+		$html .= '' === $thumbnails ? $this->render_pagination( $config ) : $thumbnails;
 
 		return $html . '</div>';
 	}
@@ -461,8 +550,25 @@ class Renderer {
 	 * @return string
 	 */
 	private function render_rotation_control( array $config ) {
-		if ( ! $config['autoplay'] ) {
+		// A ticker moves whether or not autoplay is on — movement is what it
+		// is — so WCAG 2.2.2 applies to it unconditionally. Hover and focus
+		// pausing is not enough on its own: the control has to be available
+		// without first finding the thing that moves (since 1.5.0).
+		$always_moving = 'ticker' === $config['layout'];
+
+		if ( ! $config['autoplay'] && ! $always_moving ) {
 			return '';
+		}
+
+		if ( $always_moving ) {
+			return '<button type="button"'
+				. ' class="loopkit-carousel__rotation"'
+				. ' data-loopkit-rotation'
+				. ' data-loopkit-label-play="' . esc_attr__( 'Start the ticker', 'loopkit-product-carousel' ) . '"'
+				. ' data-loopkit-label-pause="' . esc_attr__( 'Stop the ticker', 'loopkit-product-carousel' ) . '"'
+				. ' aria-label="' . esc_attr__( 'Stop the ticker', 'loopkit-product-carousel' ) . '">'
+				. '<span class="loopkit-carousel__rotation-icon" aria-hidden="true"></span>'
+				. '</button>';
 		}
 
 		return '<button type="button"'
@@ -583,6 +689,35 @@ class Renderer {
 			);
 		}
 
+		/*
+		 * What the layout changes about Swiper, and which modules it needs.
+		 *
+		 * Merged after the base options so a layout can override them, and
+		 * before the public filter so a site can still override the layout.
+		 * The two invariants LoopKit's accessibility depends on are re-applied
+		 * below either way. @since 1.5.0
+		 */
+		$layout = \LoopKit\Layout_Catalog::settings_for( $config['layout'] );
+
+		if ( ! empty( $layout['options'] ) ) {
+			$options = array_merge( $options, $layout['options'] );
+		}
+
+		if ( ! empty( $layout['modules'] ) ) {
+			$options['loopkitModules'] = $layout['modules'];
+		}
+
+		if ( ! empty( $layout['columns'] ) && 'numeric' === $layout['columns'] ) {
+			$counts                   = $config['columns'];
+			$options['slidesPerView'] = $counts['mobile'];
+			$options['breakpoints']   = array(
+				// Elementor's own default breakpoints, so a layout that cannot
+				// use the stylesheet still changes where the stylesheet would.
+				768  => array( 'slidesPerView' => $counts['tablet'] ),
+				1025 => array( 'slidesPerView' => $counts['desktop'] ),
+			);
+		}
+
 		/**
 		 * Filters the Swiper options object for a carousel.
 		 *
@@ -695,6 +830,14 @@ class Renderer {
 			'arrow_position' => $this->get_enum( $settings, 'loopkit_arrow_position', self::ARROW_POSITIONS, 'outside' ),
 			'pagination'     => $this->get_enum( $settings, 'loopkit_pagination', self::PAGINATION_TYPES, 'bullets' ),
 			'hover_effect'   => $this->get_enum( $settings, 'loopkit_hover_effect', self::HOVER_EFFECTS, 'zoom' ),
+			// Resolved rather than read: a page saved with a Pro layout keeps
+			// that value when a licence lapses, and the honest thing is to draw
+			// the default instead of refusing to draw. The stored setting is
+			// never rewritten, so re-licensing restores it untouched.
+			'columns'        => $this->get_column_counts( $settings ),
+			'layout'         => \LoopKit\Layout_Catalog::resolve(
+				isset( $settings[ \LoopKit\Layout_Catalog::CONTROL ] ) ? $settings[ \LoopKit\Layout_Catalog::CONTROL ] : ''
+			),
 		);
 	}
 
@@ -735,6 +878,48 @@ class Renderer {
 		}
 
 		return ! empty( $settings[ $key ] );
+	}
+
+	/**
+	 * The column count at each breakpoint, as numbers.
+	 *
+	 * LoopKit normally leaves column sizing to CSS, which is what lets the
+	 * canvas change columns without rebuilding the carousel. Swiper's Grid
+	 * module measures slides itself and rejects `slidesPerView: 'auto'`, so a
+	 * layout that uses it has to be told the counts. Only such a layout asks
+	 * for this; everything else still sizes from CSS.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param array $settings Raw widget settings.
+	 * @return array{desktop: int, tablet: int, mobile: int}
+	 */
+	private function get_column_counts( array $settings ) {
+		$read = function ( $key, $fallback ) use ( $settings ) {
+			if ( ! isset( $settings[ $key ] ) ) {
+				return $fallback;
+			}
+
+			$value = $settings[ $key ];
+
+			if ( is_array( $value ) ) {
+				$value = isset( $value['size'] ) ? $value['size'] : null;
+			}
+
+			if ( null === $value || '' === $value ) {
+				return $fallback;
+			}
+
+			return max( 1, min( 8, (int) $value ) );
+		};
+
+		$desktop = $read( 'loopkit_columns', 4 );
+
+		return array(
+			'desktop' => $desktop,
+			'tablet'  => $read( 'loopkit_columns_tablet', min( 3, $desktop ) ),
+			'mobile'  => $read( 'loopkit_columns_mobile', 1 ),
+		);
 	}
 
 	/**
@@ -845,6 +1030,33 @@ class Renderer {
 					'control' => 'loopkit_pagination',
 					'allowed' => self::PAGINATION_TYPES,
 				),
+
+				/*
+				 * The canvas has to know the layout, or the editor draws a
+				 * slider while the published page draws a ticker — the exact
+				 * divergence this plugin refuses to allow.
+				 *
+				 * `allowed` is built from the catalogue rather than a constant,
+				 * so a licensed editor offers the Pro layouts and an unlicensed
+				 * one resolves them away, both without a reload. @since 1.5.0
+				 */
+				'layout'         => array(
+					'control' => \LoopKit\Layout_Catalog::CONTROL,
+					'allowed' => array_keys( \LoopKit\Layout_Catalog::get_layouts() ),
+				),
+			),
+
+			/*
+			 * Columns are normally CSS, which is why they are not an integer
+			 * rule like the rest. A layout that cannot size from CSS — Swiper's
+			 * Grid rejects `slidesPerView: 'auto'` — needs the counts as
+			 * numbers, and the canvas needs the same numbers or the preview
+			 * stops matching. @since 1.5.0
+			 */
+			'columns'  => array(
+				'desktop' => 'loopkit_columns',
+				'tablet'  => 'loopkit_columns_tablet',
+				'mobile'  => 'loopkit_columns_mobile',
 			),
 			'text'     => array(
 				'label' => 'loopkit_label',
@@ -920,19 +1132,42 @@ class Renderer {
 		$template .= '</div>';
 		$template .= '<# } else { #>';
 
+		/*
+		 * The canvas resolves the engine from the same catalogue the server
+		 * does, so a licensed editor draws a ticker and an unlicensed one draws
+		 * a slider — matching what each would publish. Declared once: the shell
+		 * and card templates compile into a single function, so a repeated var
+		 * name collides.
+		 */
+		$engines = array();
+
+		foreach ( \LoopKit\Layout_Catalog::get_layouts() as $loopkit_layout_name => $loopkit_layout ) {
+			$engines[ $loopkit_layout_name ] = empty( $loopkit_layout['engine'] )
+				? \LoopKit\Layout_Catalog::DEFAULT_ENGINE
+				: $loopkit_layout['engine'];
+		}
+
+		$template .= '<# var loopkitEngines = ' . wp_json_encode( $engines ) . ';';
+		$template .= ' var loopkitLayout = loopkitEngines[ loopkitConfig.layout ] ? loopkitConfig.layout : ' . wp_json_encode( \LoopKit\Layout_Catalog::DEFAULT_LAYOUT ) . ';';
+		$template .= ' var loopkitEngine = loopkitEngines[ loopkitLayout ] || ' . wp_json_encode( \LoopKit\Layout_Catalog::DEFAULT_ENGINE ) . ';';
+		$template .= ' var loopkitTicking = ( ' . wp_json_encode( 'ticker' ) . ' === loopkitLayout );';
+		$template .= ' var loopkitThumbing = ( ' . wp_json_encode( 'thumbnails' ) . ' === loopkitLayout ); #>';
+
 		$template .= '<div class="loopkit-carousel';
+		$template .= ' loopkit-carousel--layout-{{ loopkitLayout }}';
 		$template .= ' loopkit-carousel--arrows-{{ loopkitConfig.arrow_position }}';
 		$template .= ' loopkit-carousel--arrow-{{ loopkitConfig.arrow_style }}';
 		$template .= ' loopkit-carousel--pagination-{{ loopkitConfig.pagination }}';
 		$template .= ' loopkit-carousel--hover-{{ loopkitConfig.hover_effect }}';
 		$template .= '{{ loopkitConfig.autoplay ? " loopkit-carousel--has-rotation" : "" }}"';
-		$template .= ' data-loopkit-carousel="' . esc_attr( self::ENGINE ) . '"';
+		$template .= ' data-loopkit-carousel="{{ loopkitEngine }}"';
+		$template .= ' data-loopkit-layout="{{ loopkitLayout }}"';
 		$template .= ' data-loopkit-options="{{ JSON.stringify( loopkitOptions ) }}"';
 		$template .= ' role="region"';
 		$template .= ' aria-roledescription="' . esc_attr__( 'carousel', 'loopkit-product-carousel' ) . '"';
 		$template .= ' aria-label="{{ loopkitConfig.label }}">';
 
-		$template .= '<# if ( loopkitConfig.autoplay ) { #>';
+		$template .= '<# if ( loopkitConfig.autoplay || loopkitTicking ) { #>';
 		$template .= '<button type="button" class="loopkit-carousel__rotation" data-loopkit-rotation';
 		$template .= ' data-loopkit-label-play="' . esc_attr__( 'Start automatic slide rotation', 'loopkit-product-carousel' ) . '"';
 		$template .= ' data-loopkit-label-pause="' . esc_attr__( 'Stop automatic slide rotation', 'loopkit-product-carousel' ) . '"';
@@ -952,8 +1187,44 @@ class Renderer {
 		$template .= $card_template;
 		$template .= '</div>';
 		$template .= '<# } ); #>';
+
+		// The ticker's second copy: same markup, and the same inert and
+		// aria-hidden wrapper the server renders, or the preview stops matching.
+		$template .= '<# if ( loopkitTicking ) { #>';
+		$template .= '<div class="loopkit-carousel__echo" aria-hidden="true" inert>';
+		$template .= '<# _.each( loopkitSlides, function( ' . $item_var . ', loopkitEchoIndex ) { #>';
+		$template .= '<div class="loopkit-carousel__slide" style="--loopkit-index:{{ loopkitEchoIndex }}">';
+		$template .= $card_template;
+		$template .= '</div>';
+		$template .= '<# } ); #>';
+		$template .= '</div>';
+		$template .= '<# } #>';
+
 		$template .= '</div>';
 		$template .= '</div>';
+
+		/*
+		 * The thumbnail strip, drawn from the same product data the cards use.
+		 *
+		 * The server picks the `woocommerce_thumbnail` size and the canvas
+		 * reuses the card image, so the two fetch different files — but both
+		 * are cropped to the same box by CSS, so what the editor shows is what
+		 * the page shows. @since 1.5.0
+		 */
+		$template .= '<# if ( loopkitThumbing ) { #>';
+		$template .= '<div class="loopkit-carousel__pagination loopkit-carousel__pagination--thumbnails"';
+		$template .= ' data-loopkit-pagination="thumbnails" role="group"';
+		$template .= ' aria-label="' . esc_attr__( 'Choose which products to display', 'loopkit-product-carousel' ) . '">';
+		$template .= '<# _.each( loopkitSlides, function( ' . $item_var . ', loopkitThumbIndex ) { #>';
+		$template .= '<button type="button" class="loopkit-carousel__bullet loopkit-carousel__thumb"';
+		$template .= ' data-loopkit-thumb="{{ loopkitThumbIndex }}"';
+		$template .= ' tabindex="{{ loopkitThumbIndex === 0 ? 0 : -1 }}">';
+		$template .= '{{{ ' . $item_var . '.image || "" }}}';
+		$template .= '<span class="screen-reader-text">{{ ' . $item_var . '.name || "" }}</span>';
+		$template .= '</button>';
+		$template .= '<# } ); #>';
+		$template .= '</div>';
+		$template .= '<# } #>';
 
 		$template .= '<# if ( loopkitConfig.arrows ) { #>';
 		$template .= '<div class="loopkit-carousel__arrows">';

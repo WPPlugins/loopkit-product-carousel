@@ -30,6 +30,14 @@ defined( 'ABSPATH' ) || exit;
  * @since 1.0.0
  */
 trait Card_Controls {
+	/*
+	 * loopkit_is_building_panel() comes from here. It was reachable before
+	 * only because the widget happens to compose Query_Controls, which
+	 * composes Panel_Options — so this trait worked by luck of assembly
+	 * order. Stating the dependency means a widget can use this trait on
+	 * its own. @since 1.5.0
+	 */
+	use Panel_Options;
 
 	/**
 	 * Register the Card Builder section.
